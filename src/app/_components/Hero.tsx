@@ -25,26 +25,43 @@ export function Hero() {
         }}
       />
 
-      <Container size="lg" py={44} w="100%" pos="relative" style={{ zIndex: 2 }}>
-        <Box maw={440}>
+      <Container size="lg" py={{ base: 28, sm: 44 }} pb={{ base: 48, sm: 44 }} w="100%" pos="relative" style={{ zIndex: 2 }}>
+        <Box maw={{ base: 230, sm: 440 }}>
           <Title
             order={1}
-            fz={{ base: 32, sm: 40, md: 44 }}
-            lh={1.06}
-            c="brandBlue.7"
+            fz={{ base: 34, sm: 40, md: 44 }}
+            lh={1.04}
+            c="brandBlue.8"
             lts="-0.02em"
           >
-            SERWIS SUBARU
+            SERWIS
+            <br />
+            SUBARU
             <br />
             GDAŃSK
           </Title>
 
-          <Text mt={12} fz={15} fw={500} lh={1.45} c="#1f2d3d">
-            Profesjonalny serwis samochodowy
-            <br />z pasją do japońskiej motoryzacji
+          <Text mt={10} fz={{ base: 13, sm: 15 }} fw={500} lh={1.4} c="#1f2d3d">
+            Profesjonalny serwis samochodowy z pasją do japońskiej motoryzacji
           </Text>
 
-          <Stack gap={6} mt={16}>
+          <Button
+            component="a"
+            href="tel:797061490"
+            hiddenFrom="sm"
+            mt={16}
+            radius="xl"
+            size="sm"
+            fw={700}
+            leftSection={<IconPhone size={15} stroke={2.4} />}
+            variant="gradient"
+            gradient={{ from: 'brandBlue.6', to: 'brandBlue.9', deg: 135 }}
+            style={{ boxShadow: '0 4px 12px rgba(11, 44, 84, 0.28)' }}
+          >
+            797-061-490
+          </Button>
+
+          <Stack gap={6} mt={16} visibleFrom="sm">
             <Group gap={8}>
               <IconPhone size={17} stroke={2.4} color="var(--mantine-color-brandBlue-7)" />
               <Anchor href="tel:797429491" fz={15} fw={700} c="brandBlue.7" underline="hover">
@@ -62,6 +79,7 @@ export function Hero() {
           <Button
             component="a"
             href="#kontakt"
+            visibleFrom="sm"
             mt={18}
             radius="xl"
             size="sm"

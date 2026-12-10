@@ -1,7 +1,8 @@
-import { Box, Container, Group, List, ListItem, Paper, SimpleGrid, Title } from '@mantine/core';
+import { Box, Container, Group, List, ListItem, Paper, SimpleGrid, Text, Title } from '@mantine/core';
 import {
   IconCarTurbine,
   IconCheck,
+  IconChevronRight,
   IconDisc,
   IconDroplet,
   IconFlame,
@@ -83,13 +84,57 @@ const SERVICE_CATEGORIES = [
 
 export function Services() {
   return (
-    <Box component="section" id="uslugi" py={46} bg="#ffffff">
+    <Box component="section" id="uslugi" py={{ base: 20, md: 46 }} bg="#ffffff">
       <Container size="lg">
-        <Title order={2} ta="center" fz={26} fw={800} c="brandBlue.7" lts="-0.01em">
+        <Group align="center" gap="sm" hiddenFrom="md" mb={16}>
+          <Box h={1} bg="#cbd5e1" style={{ flex: 1 }} />
+          <Title order={2} ta="center" fz={18} fw={800} c="#1c2430" lts="-0.01em">
+            Nasze usługi
+          </Title>
+          <Box h={1} bg="#cbd5e1" style={{ flex: 1 }} />
+        </Group>
+
+        <Title order={2} ta="center" fz={26} fw={800} c="brandBlue.7" lts="-0.01em" visibleFrom="md">
           Nasze usługi
         </Title>
 
-        <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={22} mt={28}>
+        <SimpleGrid cols={2} spacing={10} hiddenFrom="md">
+          {SERVICE_CATEGORIES.map(({ title, icon: IconComponent }) => (
+            <Paper
+              key={title}
+              radius="md"
+              px={10}
+              py={11}
+              bg="#ffffff"
+              style={{
+                border: '1px solid #e2e9f2',
+                boxShadow: '0 4px 12px rgba(15, 59, 110, 0.06)',
+              }}
+            >
+              <Group gap={8} wrap="nowrap" justify="space-between">
+                <Group gap={8} wrap="nowrap" style={{ minWidth: 0 }}>
+                  <IconComponent
+                    size={22}
+                    stroke={1.8}
+                    color="var(--mantine-color-brandBlue-7)"
+                    style={{ flexShrink: 0 }}
+                  />
+                  <Text fz={11.5} fw={700} c="#1c2430" lh={1.2}>
+                    {title}
+                  </Text>
+                </Group>
+                <IconChevronRight
+                  size={14}
+                  stroke={2.2}
+                  color="var(--mantine-color-brandBlue-7)"
+                  style={{ flexShrink: 0 }}
+                />
+              </Group>
+            </Paper>
+          ))}
+        </SimpleGrid>
+
+        <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={22} mt={28} visibleFrom="md">
           {SERVICE_CATEGORIES.map(({ title, icon: IconComponent, items }) => (
             <Paper key={title} radius="md" p="lg" className={styles.card}>
               <Group gap="sm" pb={10} mb="md" style={{ borderBottom: '1px solid #d8e2ee' }}>

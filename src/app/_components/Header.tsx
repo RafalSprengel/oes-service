@@ -1,4 +1,18 @@
-import { Anchor, Badge, Box, Button, Container, Group, Stack, Text } from '@mantine/core';
+'use client';
+
+import {
+  Anchor,
+  Badge,
+  Box,
+  Burger,
+  Button,
+  Container,
+  Drawer,
+  Group,
+  Stack,
+  Text,
+} from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
 import { IconPhone } from '@tabler/icons-react';
 import styles from './Header.module.css';
 
@@ -11,6 +25,8 @@ const NAV_ITEMS = [
 ];
 
 export function Header() {
+  const [opened, { toggle, close }] = useDisclosure(false);
+
   return (
     <Box
       component="header"
@@ -55,21 +71,56 @@ export function Header() {
             ))}
           </Group>
 
-          <Button
-            component="a"
-            href="tel:797061490"
-            radius="xl"
-            size="xs"
-            fw={700}
-            leftSection={<IconPhone size={14} stroke={2.4} />}
-            variant="gradient"
-            gradient={{ from: 'brandBlue.6', to: 'brandBlue.9', deg: 135 }}
-            style={{ boxShadow: '0 3px 10px rgba(10, 40, 76, 0.25)' }}
-          >
-            797-061-490
-          </Button>
+          <Group gap="xs" wrap="nowrap">
+            <Button
+              component="a"
+              href="tel:797061490"
+              radius="xl"
+              size="xs"
+              fw={700}
+              leftSection={<IconPhone size={14} stroke={2.4} />}
+              variant="gradient"
+              gradient={{ from: 'brandBlue.6', to: 'brandBlue.9', deg: 135 }}
+              style={{ boxShadow: '0 3px 10px rgba(10, 40, 76, 0.25)' }}
+            >
+              797-061-490
+            </Button>
+            <Burger
+              opened={opened}
+              onClick={toggle}
+              hiddenFrom="md"
+              size="sm"
+              color="var(--mantine-color-brandBlue-8)"
+              aria-label="Toggle navigation"
+            />
+          </Group>
         </Group>
       </Container>
+
+      <Drawer
+        opened={opened}
+        onClose={close}
+        position="right"
+        size="xs"
+        title="OES SERWIS"
+        hiddenFrom="md"
+      >
+        <Stack gap="md" mt="md">
+          {NAV_ITEMS.map((item) => (
+            <Anchor
+              key={item.href}
+              href={item.href}
+              onClick={close}
+              fz={16}
+              fw={600}
+              c="#1c2430"
+              underline="never"
+            >
+              {item.label}
+            </Anchor>
+          ))}
+        </Stack>
+      </Drawer>
     </Box>
   );
 }
