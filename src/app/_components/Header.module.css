@@ -1,0 +1,11 @@
+.navLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1c2430;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.navLink:hover {
+  color: var(--mantine-color-brandBlue-7);
+}
