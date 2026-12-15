@@ -1,11 +1,17 @@
 .card {
-  background: linear-gradient(180deg, #f4f7fb 0%, #edf2f8 100%);
-  border: 1px solid #e2e9f2;
-  box-shadow: 0 6px 18px rgba(15, 59, 110, 0.08);
+  background: #ffffff;
+  border: 1px solid #e6ecf4;
+  box-shadow: 0 4px 16px rgba(15, 59, 110, 0.06);
   transition: transform 170ms ease, box-shadow 170ms ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(15, 59, 110, 0.13);
+  box-shadow: 0 10px 24px rgba(15, 59, 110, 0.11);
+}
+
+.mobileAccordionItem {
+  background: #ffffff;
+  border: 1px solid #e2e9f2;
+  box-shadow: 0 4px 12px rgba(15, 59, 110, 0.06);
 }

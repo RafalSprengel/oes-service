@@ -1,3 +1,9 @@
+:root {
+  --color-heading: #142b4c;
+  --color-text: #1c2430;
+  --color-text-muted: #364152;
+}
+
 *,
 *::before,
 *::after {
@@ -8,10 +14,14 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id] {
+  scroll-margin-top: 76px;
+}
+
 body {
   margin: 0;
   padding: 0;
   background-color: #ffffff;
-  color: #1c2430;
+  color: var(--color-text);
   overflow-x: hidden;
 }

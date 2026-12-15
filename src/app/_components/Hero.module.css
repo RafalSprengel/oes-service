@@ -1,0 +1,28 @@
+.hero {
+  align-items: center;
+  overflow: hidden;
+  background: #0e2948;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.86) 36%,
+    rgba(255, 255, 255, 0.32) 62%,
+    rgba(9, 28, 52, 0.38) 100%
+  );
+}
+
+.container {
+  z-index: 2;
+}
+
+.ctaButton {
+  box-shadow: 0 4px 12px rgba(11, 44, 84, 0.28);
+}

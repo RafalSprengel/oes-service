@@ -1,62 +1,27 @@
-'use client';
-
-import { Box, Button, Container, Flex, Grid, Paper, Stack, Text, Title } from '@mantine/core';
+import { Box, Button, Container, Flex, Paper, Stack, Text, Title } from '@mantine/core';
 import { IconArrowRight } from '@tabler/icons-react';
+import { SectionHeading } from './SectionHeading';
+import styles from './About.module.css';
 
 export function About() {
   return (
-    <Box
-      component="section"
-      id="o-nas"
-      py={45}
-      style={{
-        background: 'linear-gradient(180deg, #f8fafd 0%, #f1f5fa 100%)',
-        borderTop: '1px solid #e8eef5',
-        borderBottom: '1px solid #e8eef5',
-      }}
-    >
+    <Box component="section" id="o-nas" py={45} className={styles.section}>
       <Container size="lg">
-        <Paper
-          hiddenFrom="md"
-          p="sm"
-          radius="lg"
-          bg="#ffffff"
-          style={{
-            boxShadow: '0 8px 24px rgba(15, 35, 65, 0.1)',
-            border: '1px solid #e8eef5',
-          }}
-        >
+        <Paper hiddenFrom="md" p="sm" radius="lg" bg="#ffffff" className={styles.mobileCard}>
           <Flex gap="sm" align="stretch" wrap="nowrap">
-            <Flex
-              w={135}
-              mih={148}
-              p={8}
-              align="flex-end"
-              justify="center"
-              style={{
-                flexShrink: 0,
-                borderRadius: 10,
-                background:
-                  'linear-gradient(180deg, rgba(16, 54, 98, 0.15) 0%, rgba(10, 32, 60, 0.72) 100%), linear-gradient(135deg, #64748b 0%, #334155 55%, #1e293b 100%)',
-              }}
-            >
-              <Text fz={9} fw={700} c="#f1f5f9" ta="center" lh={1.2}>
-                135x148
-                <br />
-                SERWIS
-              </Text>
-            </Flex>
+            <Box className={styles.mobileImage} />
 
-            <Stack gap={5} align="flex-start" justify="space-between" style={{ flex: 1, minWidth: 0 }}>
+            <Stack gap={5} align="flex-start" justify="space-between" className={styles.mobileContent}>
               <Stack gap={3}>
-                <Text fz={11.5} fw={700} c="#1c2430">
+                <Text fz={12} fw={700} c="var(--color-text)">
                   O Nas
                 </Text>
-                <Title order={2} fz={12} fw={800} c="brandBlue.8" lh={1.2}>
+                <Title order={2} fz={14} fw={800} c="brandBlue.8" lh={1.25}>
                   SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK
                 </Title>
-                <Text fz={10} lh={1.35} c="#364152">
-                  Firma OES SERWIS jest serwisem samochodowym specjalizującym się
+                <Text fz={12.5} lh={1.45} c="var(--color-text-muted)">
+                  Firma OES SERWIS jest serwisem samochodowym specjalizującym się głównie w
+                  naprawach pojazdów marek japońskich oraz koreańskich.
                 </Text>
               </Stack>
 
@@ -69,7 +34,7 @@ export function About() {
                 rightSection={<IconArrowRight size={13} stroke={2.4} />}
                 variant="gradient"
                 gradient={{ from: 'brandBlue.6', to: 'brandBlue.9', deg: 135 }}
-                style={{ boxShadow: '0 3px 10px rgba(11, 44, 84, 0.24)' }}
+                className={styles.ctaButton}
               >
                 Dowiedz się więcej
               </Button>
@@ -77,42 +42,13 @@ export function About() {
           </Flex>
         </Paper>
 
-        <Grid gutter={36} align="center" visibleFrom="md">
-          <Grid.Col span={{ base: 12, md: 5 }}>
-            <Flex
-              h={225}
-              p="sm"
-              align="flex-end"
-              style={{
-                borderRadius: 10,
-                boxShadow: '0 10px 22px rgba(15, 23, 42, 0.16)',
-                background:
-                  'linear-gradient(180deg, rgba(16, 54, 98, 0.15) 0%, rgba(10, 32, 60, 0.72) 100%), linear-gradient(135deg, #64748b 0%, #334155 55%, #1e293b 100%)',
-              }}
-            >
-              <Paper
-                px={10}
-                py={5}
-                radius="sm"
-                bg="rgba(10, 32, 60, 0.82)"
-                bd="1px solid rgba(255, 255, 255, 0.22)"
-              >
-                <Text fz={10} fw={600} c="#f1f5f9" lts="0.05em">
-                  SUBARU • PLACEHOLDER ZDJĘCIA FLOTY
-                </Text>
-              </Paper>
-            </Flex>
-          </Grid.Col>
+        <Flex justify="flex-end" visibleFrom="md" className={styles.desktopBanner}>
+          <Stack gap="sm" align="flex-start" w="52%">
+            <SectionHeading title="O Nas" align="left" />
 
-          <Grid.Col span={{ base: 12, md: 7 }}>
-            <Stack gap="sm" align="flex-start">
-              <Text fz={12} fw={700} tt="uppercase" lts="0.06em" c="brandBlue.5">
-                O Nas
-              </Text>
-
-              <Title order={2} fz={20} fw={800} c="brandBlue.7" lh={1.25}>
-                SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK
-              </Title>
+            <Title order={2} fz={26} fw={800} c="#142b4c" lh={1.25}>
+              SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK
+            </Title>
 
               <Text fz={13} lh={1.6} c="#364152">
                 Firma OES SERWIS jest serwisem samochodowym specjalizującym się głównie w
@@ -141,8 +77,7 @@ export function About() {
                 Dowiedz się więcej
               </Button>
             </Stack>
-          </Grid.Col>
-        </Grid>
+        </Flex>
       </Container>
     </Box>
   );

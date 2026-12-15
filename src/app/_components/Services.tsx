@@ -1,20 +1,30 @@
-import { Box, Container, Group, List, ListItem, Paper, SimpleGrid, Text, Title } from '@mantine/core';
+'use client';
+
 import {
-  IconCarTurbine,
-  IconCheck,
-  IconChevronRight,
-  IconDisc,
-  IconDroplet,
-  IconFlame,
-  IconSnowflake,
-  IconWind,
-} from '@tabler/icons-react';
+  Accordion,
+  Box,
+  Container,
+  Group,
+  List,
+  ListItem,
+  Paper,
+  SimpleGrid,
+  Title,
+} from '@mantine/core';
+import { IconCheck } from '@tabler/icons-react';
+import BrakeDiscIcon from '../../components/icons/BrakeDiscIcon';
+import ExhaustIcon from '../../components/icons/ExhaustIcon';
+import LightningIcon from '../../components/icons/LightningIcon';
+import OilCanIcon from '../../components/icons/OilCanIcon';
+import SnowflakeIcon from '../../components/icons/SnowflakeIcon';
+import WheelIcon from '../../components/icons/WheelIcon';
+import { SectionHeading } from './SectionHeading';
 import styles from './Services.module.css';
 
 const SERVICE_CATEGORIES = [
   {
     title: 'Oleje i Filtry',
-    icon: IconDroplet,
+    icon: OilCanIcon,
     items: [
       'Wymiana oleju w silniku',
       'Wymiana oleju w skrzyni biegów',
@@ -24,7 +34,7 @@ const SERVICE_CATEGORIES = [
   },
   {
     title: 'Układ Hamulcowy',
-    icon: IconDisc,
+    icon: BrakeDiscIcon,
     items: [
       'Wymiana klocków hamulcowych',
       'Wymiana tarcz hamulcowych',
@@ -35,7 +45,7 @@ const SERVICE_CATEGORIES = [
   },
   {
     title: 'Układ Wydechowy',
-    icon: IconWind,
+    icon: ExhaustIcon,
     items: [
       'Kontrola stanu układu wydechowego',
       'Wymiana tłumików',
@@ -45,7 +55,7 @@ const SERVICE_CATEGORIES = [
   },
   {
     title: 'Wulkanizacja',
-    icon: IconCarTurbine,
+    icon: WheelIcon,
     items: [
       'Zdjęcie i założenie koła',
       'Montaż i demontaż opony',
@@ -58,7 +68,7 @@ const SERVICE_CATEGORIES = [
   },
   {
     title: 'Klimatyzacja',
-    icon: IconSnowflake,
+    icon: SnowflakeIcon,
     items: [
       'Naprawa i wymiana przewodów',
       'Uszczelnienie złączy',
@@ -70,7 +80,7 @@ const SERVICE_CATEGORIES = [
   },
   {
     title: 'Układ Zapłonowy',
-    icon: IconFlame,
+    icon: LightningIcon,
     items: [
       'Kontrola układu ładowania',
       'Kontrola stanu akumulatora',
@@ -86,80 +96,62 @@ export function Services() {
   return (
     <Box component="section" id="uslugi" py={{ base: 20, md: 46 }} bg="#ffffff">
       <Container size="lg">
-        <Group align="center" gap="sm" hiddenFrom="md" mb={16}>
-          <Box h={1} bg="#cbd5e1" style={{ flex: 1 }} />
-          <Title order={2} ta="center" fz={18} fw={800} c="#1c2430" lts="-0.01em">
-            Nasze usługi
-          </Title>
-          <Box h={1} bg="#cbd5e1" style={{ flex: 1 }} />
-        </Group>
+        <SectionHeading title="Nasze usługi" />
 
-        <Title order={2} ta="center" fz={26} fw={800} c="brandBlue.7" lts="-0.01em" visibleFrom="md">
-          Nasze usługi
-        </Title>
-
-        <SimpleGrid cols={2} spacing={10} hiddenFrom="md">
-          {SERVICE_CATEGORIES.map(({ title, icon: IconComponent }) => (
-            <Paper
-              key={title}
-              radius="md"
-              px={10}
-              py={11}
-              bg="#ffffff"
-              style={{
-                border: '1px solid #e2e9f2',
-                boxShadow: '0 4px 12px rgba(15, 59, 110, 0.06)',
-              }}
-            >
-              <Group gap={8} wrap="nowrap" justify="space-between">
-                <Group gap={8} wrap="nowrap" style={{ minWidth: 0 }}>
-                  <IconComponent
-                    size={22}
-                    stroke={1.8}
-                    color="var(--mantine-color-brandBlue-7)"
-                    style={{ flexShrink: 0 }}
-                  />
-                  <Text fz={11.5} fw={700} c="#1c2430" lh={1.2}>
-                    {title}
-                  </Text>
-                </Group>
-                <IconChevronRight
-                  size={14}
-                  stroke={2.2}
-                  color="var(--mantine-color-brandBlue-7)"
-                  style={{ flexShrink: 0 }}
-                />
-              </Group>
-            </Paper>
+        <Accordion variant="separated" radius="md" hiddenFrom="md">
+          {SERVICE_CATEGORIES.map(({ title, icon: IconComponent, items }) => (
+            <Accordion.Item key={title} value={title} className={styles.mobileAccordionItem}>
+              <Accordion.Control
+                icon={<IconComponent width={28} height={28} />}
+                fw={700}
+                fz={14}
+                c="var(--color-text)"
+              >
+                {title}
+              </Accordion.Control>
+              <Accordion.Panel>
+                <List
+                  spacing={6}
+                  size="sm"
+                  c="var(--color-heading)"
+                  fw={500}
+                  lh={1.45}
+                  icon={<IconCheck size={14} stroke={2.5} color="var(--mantine-color-brandBlue-6)" />}
+                >
+                  {items.map((item) => (
+                    <ListItem key={item}>{item}</ListItem>
+                  ))}
+                </List>
+              </Accordion.Panel>
+            </Accordion.Item>
           ))}
-        </SimpleGrid>
+        </Accordion>
 
-        <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={22} mt={28} visibleFrom="md">
+        <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={20} visibleFrom="md">
           {SERVICE_CATEGORIES.map(({ title, icon: IconComponent, items }) => (
             <Paper key={title} radius="md" p="lg" className={styles.card}>
-              <Group gap="sm" pb={10} mb="md" style={{ borderBottom: '1px solid #d8e2ee' }}>
-                <IconComponent
-                  size={26}
-                  stroke={2}
-                  color="var(--mantine-color-brandBlue-7)"
-                  style={{ flexShrink: 0 }}
-                />
-                <Title order={3} fz={15.5} fw={700} c="brandBlue.7" lh={1.25}>
-                  {title}
-                </Title>
+              <Group align="flex-start" gap="md" wrap="nowrap">
+                <span style={{ flexShrink: 0, display: 'inline-flex', marginTop: 2 }}>
+                  <IconComponent width={72} height={72} />
+                </span>
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <Title order={3} fz={16} fw={800} c="#142b4c" lh={1.25} mb={8}>
+                    {title}
+                  </Title>
+                  <List
+                    spacing={4}
+                    size="xs"
+                    c="#142b4c"
+                    fw={500}
+                    lh={1.45}
+                    icon={<IconCheck size={13} stroke={2.5} color="var(--mantine-color-brandBlue-6)" />}
+                  >
+                    {items.map((item) => (
+                      <ListItem key={item}>{item}</ListItem>
+                    ))}
+                  </List>
+                </div>
               </Group>
-
-              <List
-                spacing={5}
-                size="xs"
-                c="#2b3646"
-                lh={1.45}
-                icon={<IconCheck size={13} stroke={2.5} color="var(--mantine-color-brandBlue-6)" />}
-              >
-                {items.map((item) => (
-                  <ListItem key={item}>{item}</ListItem>
-                ))}
-              </List>
             </Paper>
           ))}
         </SimpleGrid>

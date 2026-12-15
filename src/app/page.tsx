@@ -1,5 +1,6 @@
 import { Box } from '@mantine/core';
 import { About } from './_components/About';
+import { Contact } from './_components/Contact';
 import { Footer } from './_components/Footer';
 import { Header } from './_components/Header';
 import { Hero } from './_components/Hero';
@@ -17,6 +18,7 @@ export default function HomePage() {
         <Services />
         <About />
         <Reviews />
+        <Contact />
       </main>
       <Footer />
     </Box>

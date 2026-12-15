@@ -1,5 +1,8 @@
-import { Box, Container, Group, Paper, SimpleGrid, Stack, Text, Title } from '@mantine/core';
-import { IconBrandGoogle, IconStarFilled } from '@tabler/icons-react';
+import { Box, Container, Group, Paper, SimpleGrid, Stack, Text } from '@mantine/core';
+import { IconStarFilled } from '@tabler/icons-react';
+import GoogleGLogo from '../../components/icons/Google-logo';
+import { SectionHeading } from './SectionHeading';
+import styles from './Reviews.module.css';
 
 const REVIEWS = [
   {
@@ -20,26 +23,21 @@ export function Reviews() {
   return (
     <Box component="section" id="opinie" py={46} bg="#ffffff">
       <Container size="lg">
-        <Title order={2} ta="center" fz={26} fw={800} c="brandBlue.7" lts="-0.01em">
-          Opinie z Google
-        </Title>
+        <SectionHeading title="Opinie z Google" />
 
-        <SimpleGrid cols={{ base: 1, md: 3 }} spacing={22} mt={26}>
+        <SimpleGrid cols={{ base: 1, md: 3 }} spacing={22}>
           {REVIEWS.map((review) => (
             <Paper
               key={review.author}
               radius="md"
               p="lg"
               bd="1px solid #e4ebf2"
-              style={{
-                background: 'linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)',
-                boxShadow: '0 6px 16px rgba(15, 23, 42, 0.07)',
-              }}
+              className={styles.card}
             >
               <Stack justify="space-between" h="100%" gap="md">
                 <Stack gap="xs">
                   <Group gap={6}>
-                    <IconBrandGoogle size={18} stroke={2.4} color="#ea4335" />
+                    <GoogleGLogo width={18} height={18} />
                     <Group gap={2}>
                       {[1, 2, 3, 4, 5].map((star) => (
                         <IconStarFilled key={star} size={13} color="#f59e0b" />
@@ -47,12 +45,12 @@ export function Reviews() {
                     </Group>
                   </Group>
 
-                  <Text fz={11.5} lh={1.55} c="#334155">
+                  <Text fz={13.5} lh={1.55} c="var(--color-text-muted)">
                     {review.text}
                   </Text>
                 </Stack>
 
-                <Text fz={11.5} fw={700} c="brandBlue.7">
+                <Text fz={13} fw={700} c="brandBlue.7">
                   {review.author}
                 </Text>
               </Stack>
