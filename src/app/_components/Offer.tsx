@@ -2,9 +2,7 @@ import {
   Box,
   Center,
   Container,
-  Divider,
   Flex,
-  Group,
   List,
   ListItem,
   Paper,
@@ -14,6 +12,9 @@ import {
 import { IconCheck } from '@tabler/icons-react';
 import styles from './Offer.module.css';
 import SubaruLogo from '../../components/icons/Subaru-logo.jsx';
+import { COMPANY } from '../../config/company';
+
+const TIRE_SERVICES = ['Wyważanie Kół', 'Optymalizacja Kół', 'Wymiana Wentyli'];
 
 export function Offer() {
   return (
@@ -21,72 +22,47 @@ export function Offer() {
       component="section"
       py={{ base: 0, md: 40 }}
       pb={{ base: 20, md: 40 }}
-      mt={{ base: -28, md: 0 }}
+      mt={{ base: -34, md: 0 }}
       pos="relative"
       className={styles.section}
     >
-      <Container size="lg">
-        <Stack gap={12} hiddenFrom="md">
-          <Paper p="sm" radius="lg" bg="#ffffff" className={styles.mobileCard}>
-            <Flex align="center" gap="sm" wrap="nowrap">
-              <Box className={styles.mobileTireThumb} />
+      <Container size="lg" px={{ base: 10, md: 'md' }}>
+        <Stack gap={10} hiddenFrom="md">
+          <Paper radius="lg" bg="#ffffff" className={styles.mobileCard}>
+            <div className={styles.tireImage} />
 
-              <Stack gap={2} className={styles.flexGrow}>
-                <Text fz={13} fw={700} lh={1.2} c="#1c2430">
-                  Wymiana Opon
-                </Text>
-                <Text fz={28} fw={800} lh={1.05} c="brandBlue.7" lts="-0.02em">
-                  80 zł
-                  <Text span fz={16} fw={700} ml={1} className={styles.superscript}>
-                    *
-                  </Text>
-                </Text>
-                <Text fz={11} lh={1.25} c="#6c7989">
-                  *Cena jest uzależniona od rodzaju i wielkości felg.
-                </Text>
-              </Stack>
+            <div className={styles.tireContent}>
+              <div className={styles.tireRow}>
+                <div>
+                  <div className={styles.tireTitle}>Wymiana Opon</div>
+                  <div className={styles.tirePrice}>80 zł*</div>
+                </div>
 
-              <Divider orientation="vertical" color="#e2e8f0" />
+                <ul className={styles.tireList}>
+                  {TIRE_SERVICES.map((service) => (
+                    <li key={service}>
+                      <IconCheck className={styles.tireCheck} stroke={3} />
+                      {service}
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-              <List
-                spacing={4}
-                fz={10.5}
-                fw={600}
-                c="#1c2430"
-                className={styles.shrinkNone}
-                icon={<IconCheck size={13} stroke={2.6} color="var(--mantine-color-brandBlue-7)" />}
-              >
-                <ListItem>Wyważanie Kół</ListItem>
-                <ListItem>Optymalizacja Kół</ListItem>
-                <ListItem>Wymiana Wentyli</ListItem>
-              </List>
-            </Flex>
+              <div className={styles.tireNote}>*Cena jest uzależniona od rodzaju i wielkości felg.</div>
+            </div>
           </Paper>
 
-          <Paper p="sm" radius="lg" bg="#ffffff" className={styles.mobileSubaruCard}>
-            <Group gap="sm" wrap="nowrap" align="center">
-              <Stack gap={4} align="center" w={104} className={styles.shrinkNone}>
-                <Paper px={14} py={6} radius="xl" c="#ffffff" className={styles.subaruBadgeMobile}>
-                  <Text fz={9} lts={2} lh={1} c="#dceaff" ta="center">
-                    ★ ★★★
-                  </Text>
-                </Paper>
-                <Text fz={13} fw={800} lts="0.16em" c="#1c2430" lh={1.1}>
-                  SUBARU
-                </Text>
-              </Stack>
+          <Paper radius="lg" bg="#ffffff" className={styles.mobileSubaruCard}>
+            <div className={styles.subaruLogo}>
+              <SubaruLogo width={600} height={350} textColor="#111111" />
+            </div>
 
-              <Divider orientation="vertical" color="#cbd5e1" h={48} />
-
-              <Stack gap={2} className={styles.flexGrow}>
-                <Text fz={16} fw={800} c="brandBlue.8" lh={1.2}>
-                  Serwis Subaru
-                </Text>
-                <Text fz={10.5} fw={500} c="#364152" lh={1.35}>
-                  Serwis Pogwarancyjny Aut Japońskich: Subaru, Toyota, Mazda, Mitsubishi
-                </Text>
-              </Stack>
-            </Group>
+            <div className={styles.subaruText}>
+              <div className={styles.subaruTitle}>Serwis Subaru</div>
+              <div className={styles.subaruDescription}>
+                Serwis Pogwarancyjny Aut Japońskich: Subaru, Toyota, Mazda, Mitsubishi
+              </div>
+            </div>
           </Paper>
         </Stack>
 
@@ -103,16 +79,13 @@ export function Offer() {
               <ListItem fw={700} c="brandBlue.7">
                 SERWIS SUBARU
               </ListItem>
-              <ListItem>
-                <Text span fw={700} c="brandBlue.7">
-                  tel: 797-429-491
-                </Text>
-              </ListItem>
-              <ListItem>
-                <Text span fw={700} c="brandBlue.7">
-                  tel: 797-061-490
-                </Text>
-              </ListItem>
+              {COMPANY.phones.map((phone) => (
+                <ListItem key={phone.href}>
+                  <Text span fw={700} c="brandBlue.7">
+                    tel: {phone.label}
+                  </Text>
+                </ListItem>
+              ))}
             </List>
           </Stack>
 
@@ -137,9 +110,9 @@ export function Offer() {
                   c="brandBlue.7"
                   icon={<IconCheck size={16} stroke={2.6} color="var(--mantine-color-brandBlue-7)" />}
                 >
-                  <ListItem>Wyważanie Kół</ListItem>
-                  <ListItem>Optymalizacja Kół</ListItem>
-                  <ListItem>Wymiana Wentyli</ListItem>
+                  {TIRE_SERVICES.map((service) => (
+                    <ListItem key={service}>{service}</ListItem>
+                  ))}
                 </List>
 
                 <Text mt={8} fz={10.5} c="#6c7989">

@@ -6,7 +6,7 @@ import styles from './Hero.module.css';
 
 export function Hero() {
   return (
-    <Box component="section" id="top" pos="relative" mih={390} display="flex" className={styles.hero}>
+    <Box component="section" id="top" pos="relative" mih={{ base: 290, sm: 390 }} display="flex" className={styles.hero}>
       <Image
         src="/images/hero.webp"
         alt="Serwis Subaru Gdańsk"
@@ -20,16 +20,16 @@ export function Hero() {
 
       <Container
         size="lg"
-        py={{ base: 28, sm: 44 }}
-        pb={{ base: 48, sm: 44 }}
+        py={{ base: 18, sm: 44 }}
+        pb={{ base: 50, sm: 44 }}
         w="100%"
         pos="relative"
         className={styles.container}
       >
-        <Box maw={{ base: 230, sm: 440 }}>
+        <Box maw={{ base: '54%', sm: 440 }}>
           <Title
             order={1}
-            fz={{ base: 34, sm: 40, md: 44 }}
+            fz={{ base: 'clamp(30px, 9vw, 40px)', sm: 40, md: 44 }}
             lh={1.04}
             c="brandBlue.8"
             lts="-0.02em"
@@ -41,7 +41,7 @@ export function Hero() {
             GDAŃSK
           </Title>
 
-          <Text mt={10} fz={{ base: 13, sm: 15 }} fw={500} lh={1.4} c="#1f2d3d">
+          <Text mt={10} fz={{ base: 'clamp(12px, 3.3vw, 15px)', sm: 15 }} fw={500} lh={1.4} c="#1f2d3d">
             Profesjonalny serwis samochodowy z pasją do japońskiej motoryzacji
           </Text>
 
@@ -49,7 +49,7 @@ export function Hero() {
             component="a"
             href={COMPANY.phones[0].href}
             hiddenFrom="sm"
-            mt={16}
+            mt={12}
             radius="xl"
             size="sm"
             fw={700}

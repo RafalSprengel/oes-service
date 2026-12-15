@@ -26,3 +26,24 @@
 .ctaButton {
   box-shadow: 0 4px 12px rgba(11, 44, 84, 0.28);
 }
+
+@media (max-width: 48em) {
+  .heroImage {
+    /* kadr na telefonie: pierwsza wartość przesuwa zdjęcie w poziomie */
+    object-position: 70% center;
+  }
+
+  .overlay {
+    background: linear-gradient(
+      100deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.88) 34%,
+      rgba(255, 255, 255, 0.35) 50%,
+      rgba(255, 255, 255, 0) 64%
+    );
+  }
+
+  .ctaButton {
+    background: var(--color-brand);
+  }
+}

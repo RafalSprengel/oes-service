@@ -1,17 +1,20 @@
 'use client';
 
+import { useState } from 'react';
 import {
-  Accordion,
   Box,
   Container,
+  Drawer,
   Group,
   List,
   ListItem,
   Paper,
   SimpleGrid,
   Title,
+  UnstyledButton,
 } from '@mantine/core';
-import { IconCheck } from '@tabler/icons-react';
+import { useDisclosure } from '@mantine/hooks';
+import { IconCheck, IconChevronRight } from '@tabler/icons-react';
 import BrakeDiscIcon from '../../components/icons/BrakeDiscIcon';
 import ExhaustIcon from '../../components/icons/ExhaustIcon';
 import LightningIcon from '../../components/icons/LightningIcon';
@@ -93,39 +96,62 @@ const SERVICE_CATEGORIES = [
 ];
 
 export function Services() {
-  return (
-    <Box component="section" id="uslugi" py={{ base: 20, md: 46 }} bg="#ffffff">
-      <Container size="lg">
-        <SectionHeading title="Nasze usługi" />
+  const [opened, { open, close }] = useDisclosure(false);
+  // Osobno od "opened", żeby treść nie znikała w trakcie animacji zamykania.
+  const [selected, setSelected] = useState(SERVICE_CATEGORIES[0]);
 
-        <Accordion variant="separated" radius="md" hiddenFrom="md">
-          {SERVICE_CATEGORIES.map(({ title, icon: IconComponent, items }) => (
-            <Accordion.Item key={title} value={title} className={styles.mobileAccordionItem}>
-              <Accordion.Control
-                icon={<IconComponent width={28} height={28} />}
-                fw={700}
-                fz={14}
-                c="var(--color-text)"
+  return (
+    <Box component="section" id="uslugi" py={{ base: 8, md: 46 }} bg="#ffffff">
+      <Container size="lg" px={{ base: 10, md: 'md' }}>
+        <SectionHeading title="Nasze usługi" mb={{ base: 10, md: 26 }} />
+
+        <SimpleGrid cols={2} spacing={8} verticalSpacing={8} hiddenFrom="md">
+          {SERVICE_CATEGORIES.map((category) => {
+            const IconComponent = category.icon;
+
+            return (
+              <UnstyledButton
+                key={category.title}
+                className={styles.tile}
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setSelected(category);
+                  open();
+                }}
               >
-                {title}
-              </Accordion.Control>
-              <Accordion.Panel>
-                <List
-                  spacing={6}
-                  size="sm"
-                  c="var(--color-heading)"
-                  fw={500}
-                  lh={1.45}
-                  icon={<IconCheck size={14} stroke={2.5} color="var(--mantine-color-brandBlue-6)" />}
-                >
-                  {items.map((item) => (
-                    <ListItem key={item}>{item}</ListItem>
-                  ))}
-                </List>
-              </Accordion.Panel>
-            </Accordion.Item>
-          ))}
-        </Accordion>
+                <span className={styles.tileIcon}>
+                  <IconComponent />
+                </span>
+                <span className={styles.tileTitle}>{category.title}</span>
+                <IconChevronRight className={styles.tileChevron} size={16} stroke={2.4} />
+              </UnstyledButton>
+            );
+          })}
+        </SimpleGrid>
+
+        <Drawer
+          opened={opened}
+          onClose={close}
+          position="bottom"
+          size="auto"
+          title={selected.title}
+          classNames={{ content: styles.sheet, title: styles.sheetTitle }}
+          closeButtonProps={{ 'aria-label': 'Zamknij' }}
+        >
+          <List
+            spacing={10}
+            size="sm"
+            c="var(--color-heading)"
+            fw={500}
+            lh={1.45}
+            pb="md"
+            icon={<IconCheck size={15} stroke={2.6} color="var(--color-brand)" />}
+          >
+            {selected.items.map((item) => (
+              <ListItem key={item}>{item}</ListItem>
+            ))}
+          </List>
+        </Drawer>
 
         <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={20} visibleFrom="md">
           {SERVICE_CATEGORIES.map(({ title, icon: IconComponent, items }) => (

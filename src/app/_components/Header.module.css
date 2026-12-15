@@ -51,3 +51,20 @@
 .phoneButton {
   box-shadow: 0 3px 10px rgba(10, 40, 76, 0.25);
 }
+
+@media (max-width: 62em) {
+  .header {
+    background: #ffffff;
+  }
+
+  .phoneButton {
+    background: var(--color-brand);
+  }
+}
+
+/* wąskie telefony (np. 360 px): mniejsze logo, żeby menu się mieściło */
+@media (max-width: 400px) {
+  .logo svg {
+    width: 150px;
+  }
+}

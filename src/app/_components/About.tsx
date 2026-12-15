@@ -5,21 +5,21 @@ import styles from './About.module.css';
 
 export function About() {
   return (
-    <Box component="section" id="o-nas" py={45} className={styles.section}>
-      <Container size="lg">
-        <Paper hiddenFrom="md" p="sm" radius="lg" bg="#ffffff" className={styles.mobileCard}>
+    <Box component="section" id="o-nas" py={{ base: 10, md: 45 }} className={styles.section}>
+      <Container size="lg" px={{ base: 10, md: 'md' }}>
+        <Paper hiddenFrom="md" p={6} radius="lg" bg="#ffffff" className={styles.mobileCard}>
           <Flex gap="sm" align="stretch" wrap="nowrap">
             <Box className={styles.mobileImage} />
 
             <Stack gap={5} align="flex-start" justify="space-between" className={styles.mobileContent}>
               <Stack gap={3}>
-                <Text fz={12} fw={700} c="var(--color-text)">
+                <Text fz="clamp(13px, 3.8vw, 20px)" fw={800} c="var(--color-brand-dark)">
                   O Nas
                 </Text>
-                <Title order={2} fz={14} fw={800} c="brandBlue.8" lh={1.25}>
+                <Title order={2} fz="clamp(12px, 3.35vw, 20px)" fw={800} c="var(--color-brand-dark)" lh={1.2}>
                   SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK
                 </Title>
-                <Text fz={12.5} lh={1.45} c="var(--color-text-muted)">
+                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
                   Firma OES SERWIS jest serwisem samochodowym specjalizującym się głównie w
                   naprawach pojazdów marek japońskich oraz koreańskich.
                 </Text>
@@ -30,7 +30,8 @@ export function About() {
                 href="#kontakt"
                 radius="xl"
                 size="xs"
-                fz={10.5}
+                fz={11.5}
+                mb={4}
                 rightSection={<IconArrowRight size={13} stroke={2.4} />}
                 variant="gradient"
                 gradient={{ from: 'brandBlue.6', to: 'brandBlue.9', deg: 135 }}

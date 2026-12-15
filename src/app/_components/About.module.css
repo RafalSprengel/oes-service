@@ -27,9 +27,8 @@
 }
 
 .mobileImage {
-  width: 135px;
-  min-height: 148px;
-  padding: 8px;
+  width: 44%;
+  min-height: 170px;
   flex-shrink: 0;
   border-radius: 10px;
   background-image: url('/images/about-us.webp');
@@ -53,4 +52,10 @@
   background:
     linear-gradient(180deg, rgba(16, 54, 98, 0.15) 0%, rgba(10, 32, 60, 0.72) 100%),
     linear-gradient(135deg, #64748b 0%, #334155 55%, #1e293b 100%);
+}
+
+@media (max-width: 62em) {
+  .ctaButton {
+    background: var(--color-brand);
+  }
 }

@@ -1,10 +1,10 @@
-import { Box, Group, Title } from '@mantine/core';
+import { Box, Group, Title, type MantineSpacing, type StyleProp } from '@mantine/core';
 import styles from './SectionHeading.module.css';
 
 type SectionHeadingProps = {
   title: string;
   align?: 'center' | 'left';
-  mb?: number;
+  mb?: StyleProp<MantineSpacing>;
 };
 
 export function SectionHeading({ title, align = 'center', mb = 26 }: SectionHeadingProps) {

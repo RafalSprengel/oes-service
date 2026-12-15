@@ -2,6 +2,8 @@
   --color-heading: #142b4c;
   --color-text: #1c2430;
   --color-text-muted: #364152;
+  --color-brand: #0a4595; /* żywszy granat z projektu mobilnego */
+  --color-brand-dark: #0b2457;
 }
 
 *,

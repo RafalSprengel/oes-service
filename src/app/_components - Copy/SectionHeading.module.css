@@ -1,0 +1,11 @@
+.lineLeft {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(203, 213, 225, 0) 0%, #94a3b8 100%);
+}
+
+.lineRight {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #94a3b8 0%, rgba(203, 213, 225, 0) 100%);
+}

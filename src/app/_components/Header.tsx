@@ -120,7 +120,7 @@ export function Header() {
     <Box component="header" pos="sticky" top={0} h={76} className={styles.header}>
       <Container size="lg" h="100%">
         <Group h="100%" justify="space-between" wrap="nowrap">
-          <Anchor href="#top" style={{ display: 'inline-flex', alignItems: 'center' }}>
+          <Anchor href="#top" className={styles.logo} style={{ display: 'inline-flex', alignItems: 'center' }}>
             <OesSerwisLogo width={180} height={69} />
           </Anchor>
 

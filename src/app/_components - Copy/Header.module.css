@@ -1,0 +1,53 @@
+.navLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1c2430;
+  text-decoration: none;
+  transition: color 150ms ease;
+  cursor: pointer;
+}
+
+.navLink:hover {
+  color: var(--mantine-color-brandBlue-7);
+}
+
+.nav {
+  position: relative;
+}
+
+.navLink {
+  padding: 6px 13px;
+}
+
+.navLinkActive,
+.navLinkActive:hover {
+  color: #ffffff;
+}
+
+/* Wspólne tło z białymi napisami; widoczny fragment ustawia JS przez clip-path */
+.indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  background-color: var(--mantine-color-brandBlue-7);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.header {
+  z-index: 50;
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 1) 20%,
+      rgba(255, 255, 255, 0.85) 40%,
+      rgba(255, 255, 255, 0.35) 100%);
+  backdrop-filter: blur(1px);
+}
+
+.phoneButton {
+  box-shadow: 0 3px 10px rgba(10, 40, 76, 0.25);
+}
