@@ -21,7 +21,31 @@ export function About() {
                 </Title>
                 <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
                   Firma OES SERWIS jest serwisem samochodowym specjalizującym się głównie w
-                  naprawach pojazdów marek japońskich oraz koreańskich.
+                  naprawach pojazdów marek japońskich oraz koreańskich, auta europejskie jednak
+                  nie stanowią dla nas problemu. Oferujemy bardzo dobrą znajomość przede wszystkim
+                  marki: SUBARU i MAZDA.
+                </Text>
+                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
+                  Regularne przeglądy techniczne są gwarancją prawidłowego funkcjonowania Państwa
+                  pojazdów, pozwala nam to zminimalizować wystąpienie nagłej usterki i dbać o
+                  bezpieczeństwo naszych klientów. Prowadzimy naprawy mechaniczne w pełnym zakresie
+                  usług samochodów osobowych z silnikami benzynowymi i Diesla.
+                </Text>
+                <Title order={3} fz="clamp(12px, 3.35vw, 20px)" fw={800} c="var(--color-brand-dark)" lh={1.2}>
+                  Istniejemy od 2012 roku
+                </Title>
+                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
+                  Serdecznie zapraszamy do naszego serwisu samochodowego OES SERWIS. Naszą dewizą
+                  jest świadczenie usług o najwyższej jakości przy użyciu nowoczesnego sprzętu i
+                  części zamiennych.
+                </Text>
+                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
+                  Jeśli chcesz się dowiedzieć ile będzie kosztowała naprawa Twojego samochodu -
+                  zadzwoń pod nr telefonu: 797-061-490 lub 797-429-491
+                </Text>
+                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
+                  U nas zrobisz okresowy przegląd swojego Subaru po każdych 15 tys. km zgodnie ze
+                  standardami ASO. Zarówno z silnikami benzynowymi jak i Diesla.
                 </Text>
               </Stack>
 
@@ -53,15 +77,36 @@ export function About() {
 
               <Text fz={13} lh={1.6} c="#364152">
                 Firma OES SERWIS jest serwisem samochodowym specjalizującym się głównie w
-                naprawach pojazdów marek japońskich oraz koreańskich. Auta europejskie również
+                naprawach pojazdów marek japońskich oraz koreańskich, auta europejskie jednak
                 nie stanowią dla nas problemu. Oferujemy bardzo dobrą znajomość przede wszystkim
                 marki: SUBARU i MAZDA.
               </Text>
 
               <Text fz={13} lh={1.6} c="#364152">
-                Regularne przeglądy techniczne to gwarancja prawidłowego funkcjonowania Państwa
-                pojazdów, pozwala nam zminimalizować wystąpienie nagłej usterki i dbać o
-                bezpieczeństwo naszych klientów.
+                Regularne przeglądy techniczne są gwarancją prawidłowego funkcjonowania Państwa
+                pojazdów, pozwala nam to zminimalizować wystąpienie nagłej usterki i dbać o
+                bezpieczeństwo naszych klientów. Prowadzimy naprawy mechaniczne w pełnym zakresie
+                usług samochodów osobowych z silnikami benzynowymi i Diesla.
+              </Text>
+
+              <Title order={3} fz={26} fw={800} c="#142b4c" lh={1.25}>
+                Istniejemy od 2012 roku
+              </Title>
+
+              <Text fz={13} lh={1.6} c="#364152">
+                Serdecznie zapraszamy do naszego serwisu samochodowego OES SERWIS. Naszą dewizą
+                jest świadczenie usług o najwyższej jakości przy użyciu nowoczesnego sprzętu i
+                części zamiennych.
+              </Text>
+
+              <Text fz={13} lh={1.6} c="#364152">
+                Jeśli chcesz się dowiedzieć ile będzie kosztowała naprawa Twojego samochodu -
+                zadzwoń pod nr telefonu: 797-061-490 lub 797-429-491
+              </Text>
+
+              <Text fz={13} lh={1.6} c="#364152">
+                U nas zrobisz okresowy przegląd swojego Subaru po każdych 15 tys. km zgodnie ze
+                standardami ASO. Zarówno z silnikami benzynowymi jak i Diesla.
               </Text>
 
               <Button

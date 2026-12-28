@@ -15,3 +15,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Environment and versions (`qwenbrowser`)
+
+- **Next.js:** `16.5.1` (`eslint-config-next` `16.5.1`)
+- **React:** `19.3.1` (`react-dom` `19.3.1`, `@types/react` `^19`, `@types/react-dom` `^19`)
+- **UI & icons:** `@mantine/core` `^9.9.1`, `@mantine/hooks` `^9.9.1`, `@tabler/icons-react` `^3.57.0`
+- **Tooling:** TypeScript `^5`, ESLint `^10`
+- **Styling rule:** Stick to Mantine 9.9.x and CSS Modules; do not use Tailwind classes (even though `tailwindcss` and `@tailwindcss/turbopack` `4.3.3` are listed in `devDependencies`).
+
+### Cline terminal settings
+- **Terminal Execution Mode:** `VS Code Terminal`
+- **Shell integration timeout:** `8` s
+- **Enable aggressive terminal reuse:** disabled
+- **Default Terminal Profile:** `Windows PowerShell`

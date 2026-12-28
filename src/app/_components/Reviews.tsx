@@ -7,17 +7,18 @@ import styles from './Reviews.module.css';
 const REVIEWS = [
   {
     author: 'P. Mikołaj',
-    text: 'Najlepszy serwis z jakiego miałem okazję korzystać. Pełen profesjonalizm, części i płyny bardzo wysokiej klasy a przy tym normalne ceny. Do tego uprzejma, fachowa ekipa. Zdecydowanie polecam.',
+    text: 'Najlepszy serwis, z jakiego miałem okazję korzystać. Pełen profesjonalizm, części i płyny bardzo wysokiej klasy, a przy tym normalne ceny. Do tego uprzejma, fachowa ekipa. Zdecydowanie polecam.',
   },
   {
     author: 'P. Mateusz',
-    text: 'Polecam serwis osobom które posiadają auta japońskie. Panowie odnaleźli wszystkie usterki i je naprawili w szybkim czasie moja Mazda 6 Gh. Jedynym minusem jest długi czas oczekiwania na wolny termin.',
+    text: 'Polecam serwis osobom, które posiadają auta japońskie. Panowie odnaleźli wszystkie usterki i naprawili je w szybkim czasie w mojej Maździe 6 GH. Jedynym minusem jest długi czas oczekiwania na wolny termin, ale jest to spowodowane tym, że naprawdę Panowie znają się na swojej pracy.',
   },
   {
     author: 'P. Krzysztof',
-    text: 'Serwisuję w OES już swoje 5 Subaru. Za każdym razem trafna diagnoza i fachowa obsługa. Chłopaki naprawdę sporo wiedzy i serca wkładają w to co robią. Polecam!',
+    text: 'Serwisuję w OES już swoje 5. Subaru. Za każdym razem trafna diagnoza i fachowa obsługa. Chłopaki naprawdę sporo wiedzy i serca wkładają w to, co robią. Polecam!',
   },
 ];
+
 
 export function Reviews() {
   return (

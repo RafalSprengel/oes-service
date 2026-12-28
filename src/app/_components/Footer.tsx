@@ -1,4 +1,3 @@
-
 import { Anchor, Box, Container, Flex, Group, Stack, Text } from '@mantine/core';
 import { IconClockFilled, IconMailFilled, IconMapPinFilled, IconPhoneFilled } from '@tabler/icons-react';
 import SubaruLogo from '../../components/icons/Subaru-logo';
@@ -54,6 +53,20 @@ export function Footer() {
                   {COMPANY.email.label}
                 </Anchor>
               </Group>
+
+              <Text fz={12} c="#e2e8f0" mt={4}>
+                © 2026.{' '}
+                <Anchor
+                  href="https://jakwylaczyccookie.pl/polityka-cookies/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  fz={12}
+                  c="#ffffff"
+                  underline="hover"
+                >
+                  Polityka Prywatności
+                </Anchor>
+              </Text>
             </Stack>
           </div>
 

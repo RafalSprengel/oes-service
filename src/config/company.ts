@@ -7,8 +7,9 @@ export const COMPANY = {
   ],
   hours: 'Pn-Pt od 7:00 do 16:00',
   email: {
-    label: 'kontakt@oes-serwis.pl',
-    href: 'mailto:kontakt@oes-serwis.pl',
+    label: 'biuro@oesserwis.pl',
+    href: 'mailto:biuro@oesserwis.pl',
   },
+
   mapsEmbedUrl: 'https://www.google.com/maps?q=Kartuska+234C,+80-125+Gda%C5%84sk&output=embed',
 } as const;
