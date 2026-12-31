@@ -1,79 +1,143 @@
-import { Box, Button, Container, Flex, Paper, Stack, Text, Title } from '@mantine/core';
+import { Box, Button, Container, Flex, Stack, Text, Title } from '@mantine/core';
 import { IconArrowRight } from '@tabler/icons-react';
+import Image from 'next/image';
+import { InView } from '../../components/animations/InView';
+import CalendarClockIcon from '../../components/icons/CalendarClockIcon';
+import CheckCircleIcon from '../../components/icons/CheckCircleIcon';
+import GearCheckIcon from '../../components/icons/GearCheckIcon';
+import HandshakeIcon from '../../components/icons/HandshakeIcon';
+import PhoneCircleIcon from '../../components/icons/PhoneCircleIcon';
+import SubaruStars from '../../components/icons/SubaruStars';
+import { COMPANY } from '../../config/company';
 import { SectionHeading } from './SectionHeading';
 import styles from './About.module.css';
 
 export function About() {
   return (
-    <Box component="section" id="o-nas" py={{ base: 10, md: 45 }} className={styles.section}>
-      <Container size="lg" px={{ base: 10, md: 'md' }}>
-        <Paper hiddenFrom="md" p={6} radius="lg" bg="#ffffff" className={styles.mobileCard}>
-          <Flex gap="sm" align="stretch" wrap="nowrap">
-            <Box className={styles.mobileImage} />
+    <Box component="section" id="o-nas" py={{ base: 0, md: 45 }} className={styles.section}>
+      <Container size="lg" px={{ base: 0, md: 'md' }}>
+        <InView effect="blur">
+          <Box hiddenFrom="md" className={styles.mobile}>
+            <div className={styles.intro}>
+              <div className={styles.mobileHeading}>
+                <span className={styles.lineLeft} />
+                <span>O Nas</span>
+                <span className={styles.lineRight} />
+              </div>
 
-            <Stack gap={5} align="flex-start" justify="space-between" className={styles.mobileContent}>
-              <Stack gap={3}>
-                <Text fz="clamp(13px, 3.8vw, 20px)" fw={800} c="var(--color-brand-dark)">
-                  O Nas
-                </Text>
-                <Title order={2} fz="clamp(12px, 3.35vw, 20px)" fw={800} c="var(--color-brand-dark)" lh={1.2}>
-                  SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK
-                </Title>
-                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
-                  Firma OES SERWIS jest serwisem samochodowym specjalizującym się głównie w
-                  naprawach pojazdów marek japońskich oraz koreańskich, auta europejskie jednak
-                  nie stanowią dla nas problemu. Oferujemy bardzo dobrą znajomość przede wszystkim
-                  marki: SUBARU i MAZDA.
-                </Text>
-                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
-                  Regularne przeglądy techniczne są gwarancją prawidłowego funkcjonowania Państwa
-                  pojazdów, pozwala nam to zminimalizować wystąpienie nagłej usterki i dbać o
-                  bezpieczeństwo naszych klientów. Prowadzimy naprawy mechaniczne w pełnym zakresie
-                  usług samochodów osobowych z silnikami benzynowymi i Diesla.
-                </Text>
-                <Title order={3} fz="clamp(12px, 3.35vw, 20px)" fw={800} c="var(--color-brand-dark)" lh={1.2}>
-                  Istniejemy od 2012 roku
-                </Title>
-                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
-                  Serdecznie zapraszamy do naszego serwisu samochodowego OES SERWIS. Naszą dewizą
-                  jest świadczenie usług o najwyższej jakości przy użyciu nowoczesnego sprzętu i
-                  części zamiennych.
-                </Text>
-                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
+              <div className={styles.car}>
+                <Image
+                  src="/images/car-o-nas.webp"
+                  alt="Samochód Subaru"
+                  fill
+                  sizes="(max-width: 40rem) 60vw, 384px"
+                  className={styles.carImage}
+                />
+              </div>
+
+              <h2 className={styles.mobileTitle}>
+                SERWIS SUBARU –<br />
+                USŁUGI SAMOCHODOWE<br />
+                GDAŃSK
+              </h2>
+
+              <p className={styles.introText}>
+                Firma <strong>OES SERWIS</strong> jest serwisem samochodowym specjalizującym się
+                głównie w naprawach pojazdów marek japońskich oraz koreańskich, auta europejskie
+                jednak nie stanowią dla nas problemu. Oferujemy bardzo dobrą znajomość przede
+                wszystkim marki: <strong>SUBARU</strong> i <strong>MAZDA</strong>.
+              </p>
+            </div>
+
+            <div className={styles.inspectionCard}>
+              <GearCheckIcon className={styles.cardIcon} />
+              <p className={styles.cardText}>
+                Regularne przeglądy techniczne są gwarancją prawidłowego funkcjonowania Państwa
+                pojazdów, pozwala nam to zminimalizować wystąpienie nagłej usterki i dbać o
+                bezpieczeństwo naszych klientów. Prowadzimy naprawy mechaniczne w pełnym zakresie
+                usług samochodów osobowych z silnikami benzynowymi i Diesla.
+              </p>
+            </div>
+
+            <div className={styles.yearCard}>
+              <CalendarClockIcon className={styles.cardIcon} />
+              <h3 className={styles.yearTitle}>
+                Istniejemy od <span>2012</span> roku
+              </h3>
+            </div>
+
+            <div className={styles.welcome}>
+              <HandshakeIcon className={styles.cardIcon} stroke={1.5} />
+              <p className={styles.cardText}>
+                Serdecznie zapraszamy do naszego serwisu samochodowego <strong>OES SERWIS</strong>.
+                Naszą dewizą jest świadczenie usług o najwyższej jakości przy użyciu nowoczesnego
+                sprzętu i części zamiennych.
+              </p>
+            </div>
+
+            <div className={styles.phoneCard}>
+              <PhoneCircleIcon className={styles.cardIcon} />
+              <div className={styles.phoneContent}>
+                <div className={styles.phoneNumbers}>
+                  <a href={COMPANY.phones[0].href}>{COMPANY.phones[0].label}</a> lub{' '}
+                  <a href={COMPANY.phones[1].href}>{COMPANY.phones[1].label}</a>
+                </div>
+                <p>
                   Jeśli chcesz się dowiedzieć ile będzie kosztowała naprawa Twojego samochodu -
-                  zadzwoń pod nr telefonu: 797-061-490 lub 797-429-491
-                </Text>
-                <Text fz="clamp(11px, 2.9vw, 15px)" lh={1.4} c="var(--color-text-muted)">
-                  U nas zrobisz okresowy przegląd swojego Subaru po każdych 15 tys. km zgodnie ze
-                  standardami ASO. Zarówno z silnikami benzynowymi jak i Diesla.
-                </Text>
-              </Stack>
+                  zadzwoń pod nr telefonu:
+                </p>
+              </div>
+              <SubaruStars className={styles.watermark} />
+            </div>
 
+            <div className={styles.engineCard}>
+              <div className={styles.engine}>
+                <Image
+                  src="/images/silnik-o-nas.webp"
+                  alt="Silnik Subaru"
+                  fill
+                  sizes="(max-width: 40rem) 30vw, 180px"
+                  className={styles.engineImage}
+                />
+              </div>
+              <CheckCircleIcon className={styles.check} />
+              <div className={styles.engineText}>
+                <p>
+                  <strong>U nas zrobisz okresowy przegląd</strong> swojego{' '}
+                  <strong>Subaru po każdych 15 tys. km</strong> zgodnie{' '}
+                  <strong>ze standardami ASO.</strong>
+                </p>
+                <p className={styles.engineNote}>Zarówno z silnikami benzynowymi jak i Diesla.</p>
+              </div>
+              <SubaruStars className={styles.watermark} />
+            </div>
+
+            <div className={styles.buttonRow}>
               <Button
                 component="a"
                 href="#kontakt"
                 radius="xl"
-                size="xs"
-                fz={11.5}
-                mb={4}
-                rightSection={<IconArrowRight size={13} stroke={2.4} />}
+                size="md"
+                fz={14}
+                rightSection={<IconArrowRight size={17} stroke={2.4} />}
                 variant="gradient"
                 gradient={{ from: 'brandBlue.6', to: 'brandBlue.9', deg: 135 }}
                 className={styles.ctaButton}
               >
                 Dowiedz się więcej
               </Button>
-            </Stack>
-          </Flex>
-        </Paper>
+            </div>
+          </Box>
+        </InView>
 
-        <Flex justify="flex-end" visibleFrom="md" className={styles.desktopBanner}>
-          <Stack gap="sm" align="flex-start" w="52%">
-            <SectionHeading title="O Nas" align="left" />
+        <InView effect="blur">
+          <Flex justify="flex-end" visibleFrom="md" className={styles.desktopBanner}>
+            <Stack gap="sm" align="flex-start" w="52%">
+              <SectionHeading title="O Nas" align="left" />
 
-            <Title order={2} fz={26} fw={800} c="#142b4c" lh={1.25}>
-              SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK
-            </Title>
+              <Title order={2} fz={26} fw={800} c="#142b4c" lh={1.25}>
+                SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK
+              </Title>
 
               <Text fz={13} lh={1.6} c="#364152">
                 Firma OES SERWIS jest serwisem samochodowym specjalizującym się głównie w
@@ -123,7 +187,8 @@ export function About() {
                 Dowiedz się więcej
               </Button>
             </Stack>
-        </Flex>
+          </Flex>
+        </InView>
       </Container>
     </Box>
   );

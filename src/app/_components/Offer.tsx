@@ -11,6 +11,7 @@ import {
 } from '@mantine/core';
 import { IconCheck } from '@tabler/icons-react';
 import styles from './Offer.module.css';
+import { InView } from '../../components/animations/InView';
 import SubaruLogo from '../../components/icons/Subaru-logo.jsx';
 import { COMPANY } from '../../config/company';
 
@@ -28,101 +29,109 @@ export function Offer() {
     >
       <Container size="lg" px={{ base: 10, md: 'md' }}>
         <Stack gap={10} hiddenFrom="md">
-          <Paper radius="lg" bg="#ffffff" className={styles.mobileCard}>
-            <div className={styles.tireImage} />
+          <InView effect="fade-left">
+            <Paper radius="lg" bg="#ffffff" className={styles.mobileCard}>
+              <div className={styles.tireImage} />
 
-            <div className={styles.tireContent}>
-              <div className={styles.tireRow}>
-                <div>
-                  <div className={styles.tireTitle}>Wymiana Opon</div>
-                  <div className={styles.tirePrice}>80 zł*</div>
+              <div className={styles.tireContent}>
+                <div className={styles.tireRow}>
+                  <div>
+                    <div className={styles.tireTitle}>Wymiana Opon</div>
+                    <div className={styles.tirePrice}>80 zł*</div>
+                  </div>
+
+                  <ul className={styles.tireList}>
+                    {TIRE_SERVICES.map((service) => (
+                      <li key={service}>
+                        <IconCheck className={styles.tireCheck} stroke={3} />
+                        {service}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <ul className={styles.tireList}>
-                  {TIRE_SERVICES.map((service) => (
-                    <li key={service}>
-                      <IconCheck className={styles.tireCheck} stroke={3} />
-                      {service}
-                    </li>
-                  ))}
-                </ul>
+                <div className={styles.tireNote}>*Cena jest uzależniona od rodzaju i wielkości felg.</div>
+              </div>
+            </Paper>
+          </InView>
+
+          <InView effect="fade-right">
+            <Paper radius="lg" bg="#ffffff" className={styles.mobileSubaruCard}>
+              <div className={styles.subaruLogo}>
+                <SubaruLogo width={600} height={350} textColor="#111111" />
               </div>
 
-              <div className={styles.tireNote}>*Cena jest uzależniona od rodzaju i wielkości felg.</div>
-            </div>
-          </Paper>
-
-          <Paper radius="lg" bg="#ffffff" className={styles.mobileSubaruCard}>
-            <div className={styles.subaruLogo}>
-              <SubaruLogo width={600} height={350} textColor="#111111" />
-            </div>
-
-            <div className={styles.subaruText}>
-              <div className={styles.subaruTitle}>Serwis Subaru</div>
-              <div className={styles.subaruDescription}>
-                Serwis Pogwarancyjny Aut Japońskich: Subaru, Toyota, Mazda, Mitsubishi
+              <div className={styles.subaruText}>
+                <div className={styles.subaruTitle}>Serwis Subaru</div>
+                <div className={styles.subaruDescription}>
+                  Serwis Pogwarancyjny Aut Japońskich: Subaru, Toyota, Mazda, Mitsubishi
+                </div>
               </div>
-            </div>
-          </Paper>
+            </Paper>
+          </InView>
         </Stack>
 
         <Flex gap={32} align="center" visibleFrom="md">
-          <Stack gap="sm" align="flex-start" flex="0 0 23%">
-            <SubaruLogo width={200} height={150} textColor={'#2d2d2d'} />
+          <InView className={styles.tileLeft} effect="fade-left">
+            <Stack gap="sm" align="flex-start">
+              <SubaruLogo width={200} height={150} textColor={'#2d2d2d'} />
 
-            <List
-              spacing={5}
-              size="sm"
-              c="#364152"
-              icon={<IconCheck size={15} stroke={4.6} color="var(--mantine-color-brandBlue-7)" />}
-            >
-              <ListItem fw={700} c="brandBlue.7">
-                SERWIS SUBARU
-              </ListItem>
-              {COMPANY.phones.map((phone) => (
-                <ListItem key={phone.href}>
-                  <Text span fw={700} c="brandBlue.7">
-                    tel: {phone.label}
-                  </Text>
+              <List
+                spacing={5}
+                size="sm"
+                c="#364152"
+                icon={<IconCheck size={15} stroke={4.6} color="var(--mantine-color-brandBlue-7)" />}
+              >
+                <ListItem fw={700} c="brandBlue.7">
+                  SERWIS SUBARU
                 </ListItem>
-              ))}
-            </List>
-          </Stack>
+                {COMPANY.phones.map((phone) => (
+                  <ListItem key={phone.href}>
+                    <Text span fw={700} c="brandBlue.7">
+                      tel: {phone.label}
+                    </Text>
+                  </ListItem>
+                ))}
+              </List>
+            </Stack>
+          </InView>
 
-          <Box className={styles.tireBanner}>
-            <Flex direction={{ base: 'column', md: 'row' }} align="center" gap="md">
-              <Stack gap={6} pl={{ base: 0, md: 8 }} flex={{ base: 'none', md: 7 }}>
-                <Text fz={22} fw={800} lh={1.2} c="brandBlue.7">
-                  Wymiana Opon
-                </Text>
-                <Text fz={46} fw={800} lh={1.05} c="brandBlue.5" lts="-0.02em">
-                  80 zł
-                  <Text span fz={22} fw={700} ml={2} className={styles.superscript}>
-                    *
+          <InView className={styles.tileRight} effect="fade-right">
+            <Box className={styles.tireBanner}>
+              <Flex direction={{ base: 'column', md: 'row' }} align="center" gap="md">
+                <Stack gap={6} pl={{ base: 0, md: 8 }} flex={{ base: 'none', md: 7 }}>
+                  <Text fz={22} fw={800} lh={1.2} c="brandBlue.7">
+                    Wymiana Opon
                   </Text>
-                </Text>
+                  <Text fz={46} fw={800} lh={1.05} c="brandBlue.5" lts="-0.02em">
+                    80 zł
+                    <Text span fz={22} fw={700} ml={2} className={styles.superscript}>
+                      *
+                    </Text>
+                  </Text>
 
-                <List
-                  spacing={6}
-                  mt={6}
-                  fz={14}
-                  fw={700}
-                  c="brandBlue.7"
-                  icon={<IconCheck size={16} stroke={2.6} color="var(--mantine-color-brandBlue-7)" />}
-                >
-                  {TIRE_SERVICES.map((service) => (
-                    <ListItem key={service}>{service}</ListItem>
-                  ))}
-                </List>
+                  <List
+                    spacing={6}
+                    mt={6}
+                    fz={14}
+                    fw={700}
+                    c="brandBlue.7"
+                    icon={<IconCheck size={16} stroke={2.6} color="var(--mantine-color-brandBlue-7)" />}
+                  >
+                    {TIRE_SERVICES.map((service) => (
+                      <ListItem key={service}>{service}</ListItem>
+                    ))}
+                  </List>
 
-                <Text mt={8} fz={10.5} c="#6c7989">
-                  *Cena jest uzależniona od rodzaju i wielkości felg.
-                </Text>
-              </Stack>
+                  <Text mt={8} fz={10.5} c="#6c7989">
+                    *Cena jest uzależniona od rodzaju i wielkości felg.
+                  </Text>
+                </Stack>
 
-              <Center h={{ base: 140, md: 210 }} p="sm" flex={{ base: 'none', md: 5 }} />
-            </Flex>
-          </Box>
+                <Center h={{ base: 140, md: 210 }} p="sm" flex={{ base: 'none', md: 5 }} />
+              </Flex>
+            </Box>
+          </InView>
         </Flex>
       </Container>
     </Box>

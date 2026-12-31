@@ -127,6 +127,14 @@
 }
 
 /* ---------- desktop ---------- */
+.tileLeft {
+  flex: 0 0 23%;
+}
+
+.tileRight {
+  flex: 1;
+}
+
 .tireBanner {
   flex: 1;
   border-radius: 12px;

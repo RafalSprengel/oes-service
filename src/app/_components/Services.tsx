@@ -15,6 +15,7 @@ import {
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { IconCheck, IconChevronRight } from '@tabler/icons-react';
+import { InView } from '../../components/animations/InView';
 import BrakeDiscIcon from '../../components/icons/BrakeDiscIcon';
 import ExhaustIcon from '../../components/icons/ExhaustIcon';
 import LightningIcon from '../../components/icons/LightningIcon';
@@ -155,31 +156,33 @@ export function Services() {
         </Drawer>
 
         <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing={20} visibleFrom="md">
-          {SERVICE_CATEGORIES.map(({ title, icon: IconComponent, items }) => (
-            <Paper key={title} radius="md" p="lg" className={styles.card}>
-              <Group align="flex-start" gap="md" wrap="nowrap">
-                <span style={{ flexShrink: 0, display: 'inline-flex', marginTop: 2 }}>
-                  <IconComponent width={72} height={72} />
-                </span>
-                <div style={{ minWidth: 0, flex: 1 }}>
-                  <Title order={3} fz={16} fw={800} c="#142b4c" lh={1.25} mb={8}>
-                    {title}
-                  </Title>
-                  <List
-                    spacing={4}
-                    size="xs"
-                    c="#142b4c"
-                    fw={500}
-                    lh={1.45}
-                    icon={<IconCheck size={13} stroke={2.5} color="var(--mantine-color-brandBlue-6)" />}
-                  >
-                    {items.map((item) => (
-                      <ListItem key={item}>{item}</ListItem>
-                    ))}
-                  </List>
-                </div>
-              </Group>
-            </Paper>
+          {SERVICE_CATEGORIES.map(({ title, icon: IconComponent, items }, index) => (
+            <InView key={title} effect="fade-up" delay={index * 0.1}>
+              <Paper h="100%" radius="md" p="lg" className={styles.card}>
+                <Group align="flex-start" gap="md" wrap="nowrap">
+                  <span style={{ flexShrink: 0, display: 'inline-flex', marginTop: 2 }}>
+                    <IconComponent width={72} height={72} />
+                  </span>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <Title order={3} fz={16} fw={800} c="#142b4c" lh={1.25} mb={8}>
+                      {title}
+                    </Title>
+                    <List
+                      spacing={4}
+                      size="xs"
+                      c="#142b4c"
+                      fw={500}
+                      lh={1.45}
+                      icon={<IconCheck size={13} stroke={2.5} color="var(--mantine-color-brandBlue-6)" />}
+                    >
+                      {items.map((item) => (
+                        <ListItem key={item}>{item}</ListItem>
+                      ))}
+                    </List>
+                  </div>
+                </Group>
+              </Paper>
+            </InView>
           ))}
         </SimpleGrid>
       </Container>
