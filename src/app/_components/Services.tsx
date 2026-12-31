@@ -103,7 +103,7 @@ export function Services() {
   const [selected, setSelected] = useState(SERVICE_CATEGORIES[0]);
 
   return (
-    <Box component="section" id="uslugi" py={{ base: 8, md: 46 }} bg="#ffffff">
+    <Box component="section" id="uslugi" py={{ base: 18, md: 46 }} bg="#ffffff">
       <Container size="lg" px={{ base: 10, md: 'md' }}>
         <SectionHeading title="Nasze usługi" mb={{ base: 10, md: 26 }} />
 
