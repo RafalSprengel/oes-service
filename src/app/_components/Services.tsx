@@ -103,8 +103,8 @@ export function Services() {
   const [selected, setSelected] = useState(SERVICE_CATEGORIES[0]);
 
   return (
-    <Box component="section" id="uslugi" py={{ base: 18, md: 46 }} bg="#ffffff">
-      <Container size="lg" px={{ base: 10, md: 'md' }}>
+    <Box component="section" id="uslugi" py={{ base: 'xl', md: 56 }} bg="#ffffff">
+      <Container size="lg" px={{ base: 'xs', md: 'md' }}>
         <SectionHeading title="Nasze usługi" mb={{ base: 10, md: 26 }} />
 
         <SimpleGrid cols={2} spacing={8} verticalSpacing={8} hiddenFrom="md">

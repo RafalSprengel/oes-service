@@ -23,8 +23,8 @@ const REVIEWS = [
 
 export function Reviews() {
   return (
-    <Box component="section" id="opinie" py={46} bg="#ffffff">
-      <Container size="lg">
+    <Box component="section" id="opinie" py={{ base: 'xl', md: 56 }} bg="#ffffff">
+      <Container size="lg" px={{ base: 'xs', md: 'md' }}>
         <SectionHeading title="Opinie z Google" />
 
         <SimpleGrid cols={{ base: 1, md: 3 }} spacing={22}>

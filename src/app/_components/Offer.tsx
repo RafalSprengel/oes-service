@@ -21,13 +21,13 @@ export function Offer() {
   return (
     <Box
       component="section"
-      py={{ base: 0, md: 40 }}
-      pb={{ base: 20, md: 40 }}
+      py={{ base: 0, md: 56 }}
+      pb={{ base: 'xl', md: 56 }}
       mt={{ base: -34, md: 0 }}
       pos="relative"
       className={styles.section}
     >
-      <Container size="lg" px={{ base: 10, md: 'md' }}>
+      <Container size="lg" px={{ base: 'xs', md: 'md' }}>
         <Stack gap={10} hiddenFrom="md">
           <InView effect="fade-left">
             <Paper radius="lg" bg="#ffffff" className={styles.mobileCard}>

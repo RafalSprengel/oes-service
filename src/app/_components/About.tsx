@@ -14,7 +14,7 @@ import styles from './About.module.css';
 
 export function About() {
   return (
-    <Box component="section" id="o-nas" py={{ base: 0, md: 45 }} className={styles.section}>
+    <Box component="section" id="o-nas" py={{ base: 0, md: 56 }} className={styles.section}>
       <Container size="lg" px={{ base: 0, md: 'md' }}>
         <InView effect="blur">
           <Box hiddenFrom="md" className={styles.mobile}>

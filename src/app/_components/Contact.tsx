@@ -1,4 +1,4 @@
-import { Button, Container } from '@mantine/core';
+import { Box, Button, Container } from '@mantine/core';
 import { IconArrowRight, IconClockFilled, IconMapPinFilled, IconPhoneFilled } from '@tabler/icons-react';
 import { InView } from '../../components/animations/InView';
 import { COMPANY } from '../../config/company';
@@ -7,8 +7,8 @@ import styles from './Contact.module.css';
 
 export function Contact() {
   return (
-    <section id="kontakt" className={styles.section}>
-      <Container size="lg">
+    <Box component="section" id="kontakt" py={{ base: 'xl', md: 56 }} className={styles.section}>
+      <Container size="lg" px={{ base: 'xs', md: 'md' }}>
         <SectionHeading title="Kontakt" />
 
         <InView effect="blur">
@@ -79,6 +79,6 @@ export function Contact() {
           </div>
         </InView>
       </Container>
-    </section>
+    </Box>
   );
 }

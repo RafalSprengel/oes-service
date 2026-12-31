@@ -29,3 +29,11 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **Shell integration timeout:** `8` s
 - **Enable aggressive terminal reuse:** disabled
 - **Default Terminal Profile:** `Windows PowerShell`
+
+## JSX / TSX formatting (mandatory)
+
+One prop per line in multi-line tags (no grouping multiple props on the same line inside a tag).
+Use multi-line format when a tag has 3+ props, any `{...}` prop (object, array, function, JSX, template literal), or exceeds ~100 chars.
+Self-closing tags put `/>` on its own line; paired tags put `>` on its own line.
+Single-line is allowed only for 0–2 simple props under ~100 chars.
+Apply only to new/edited JSX; do not reformat unrelated code.
