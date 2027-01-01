@@ -33,6 +33,7 @@ export function LanguageSwitcher({ fullWidth = false }: { fullWidth?: boolean })
       data={[
         { label: 'PL', value: 'pl' },
         { label: 'EN', value: 'en' },
+        { label: 'DE', value: 'de' },
       ]}
     />
   );

@@ -1,0 +1,156 @@
+{
+  "Metadata": {
+    "title": "OES SERWIS — Subaru Werkstatt Danzig",
+    "description": "Professionelle Kfz-Werkstatt mit Leidenschaft für japanische Automobiltechnik."
+  },
+  "Header": {
+    "nav": {
+      "home": "Startseite",
+      "services": "Leistungen",
+      "about": "Über uns",
+      "contact": "Kontakt"
+    },
+    "openMenu": "Menü öffnen",
+    "languageLabel": "Sprache wählen"
+  },
+  "Hero": {
+    "imageAlt": "Subaru Werkstatt Danzig",
+    "titleLine1": "SUBARU",
+    "titleLine2": "SERVICE",
+    "titleLine3": "DANZIG",
+    "subtitle": "Professionelle Kfz-Werkstatt mit Leidenschaft für japanische Automobiltechnik",
+    "cta": "Kontaktieren Sie uns"
+  },
+  "Offer": {
+    "tireTitle": "Reifenwechsel",
+    "tirePrice": "80 PLN",
+    "tireNote": "*Der Preis hängt von Art und Größe der Felgen ab.",
+    "tireServices": {
+      "balancing": "Räder auswuchten",
+      "optimization": "Räderoptimierung",
+      "valves": "Ventilwechsel"
+    },
+    "subaruTitle": "Subaru Service",
+    "subaruDescription": "Freie Werkstatt nach der Garantie für japanische Autos: Subaru, Toyota, Mazda, Mitsubishi",
+    "subaruLabel": "SUBARU SERVICE",
+    "phonePrefix": "Tel.:"
+  },
+  "Services": {
+    "heading": "Unsere Leistungen",
+    "closeDrawer": "Schließen",
+    "categories": {
+      "oils": {
+        "title": "Öle & Filter",
+        "items": [
+          "Motorölwechsel",
+          "Getriebeölwechsel",
+          "Filterwechsel (Öl, Kraftstoff, Luft, Innenraum)",
+          "Kühlmittelwechsel"
+        ]
+      },
+      "brakes": {
+        "title": "Bremsanlage",
+        "items": [
+          "Bremsbeläge wechseln",
+          "Bremsscheiben wechseln",
+          "Trommeln, Bremsbacken und Radbremszylinder wechseln",
+          "Bremsflüssigkeit wechseln",
+          "Prüfung der Bremsanlage"
+        ]
+      },
+      "exhaust": {
+        "title": "Auspuffanlage",
+        "items": [
+          "Prüfung der Auspuffanlage",
+          "Schalldämpfer wechseln",
+          "Katalysator wechseln",
+          "Lambdasonden wechseln"
+        ]
+      },
+      "tires": {
+        "title": "Reifenservice",
+        "items": [
+          "Radab- und -montage",
+          "Reifenmontage und -demontage",
+          "Felgenreinigung",
+          "Ventilwechsel",
+          "Computergestütztes Auswuchten",
+          "Reparatur beschädigter Reifen",
+          "Kompletträderwechsel"
+        ]
+      },
+      "ac": {
+        "title": "Klimaanlage",
+        "items": [
+          "Reparatur und Austausch von Aluminium-Klimaleitungen",
+          "Abdichtung von Klimaanlagenanschlüssen",
+          "Austausch von Verdampfern, Kondensatoren, Kompressoren und Trocknern",
+          "Reparatur und Austausch von Lüftern",
+          "Rückgewinnung und Nachfüllen von Kältemittel",
+          "Kältemittelwechsel",
+          "Ozondesinfektion"
+        ]
+      },
+      "ignition": {
+        "title": "Zündanlage",
+        "items": [
+          "Prüfung des Ladesystems",
+          "Batterieprüfung",
+          "Austausch von Zünd- und Glühkerzen",
+          "Wechsel des Keilriemens",
+          "Austausch der Lichtmaschine",
+          "Austausch des Anlassers"
+        ]
+      }
+    }
+  },
+  "About": {
+    "heading": "Über uns",
+    "mobileTitleLine1": "SUBARU SERVICE –",
+    "mobileTitleLine2": "KFZ-WERKSTATT",
+    "mobileTitleLine3": "DANZIG",
+    "desktopTitle": "SUBARU SERVICE – KFZ-WERKSTATT DANZIG",
+    "carAlt": "Subaru Fahrzeug",
+    "engineAlt": "Subaru Motor",
+    "intro": "<strong>OES SERWIS</strong> ist eine Kfz-Werkstatt, die sich vor allem auf die Reparatur japanischer und koreanischer Fahrzeuge spezialisiert hat; europäische Autos sind für uns jedoch ebenfalls kein Problem. Besonders fundierte Erfahrung bieten wir vor allem bei den Marken <strong>SUBARU</strong> und <strong>MAZDA</strong>.",
+    "inspection": "Regelmäßige technische Inspektionen sind die Garantie für die zuverlässige Funktion Ihres Fahrzeugs, minimieren das Risiko plötzlicher Ausfälle und schützen die Sicherheit unserer Kunden. Wir führen mechanische Reparaturen im vollen Umfang für Pkw mit Benzin- und Dieselmotoren durch.",
+    "yearTitle": "Seit <year>2012</year> für Sie da",
+    "welcome": "Wir laden Sie herzlich in unsere Werkstatt <strong>OES SERWIS</strong> ein. Unser Leitbild ist es, Dienstleistungen höchster Qualität mit moderner Ausrüstung und hochwertigen Ersatzteilen zu erbringen.",
+    "phoneDescription": "Wenn Sie erfahren möchten, wie viel die Reparatur Ihres Fahrzeugs kostet, rufen Sie uns an unter:",
+    "phoneOr": "oder",
+    "engineText": "<strong>Bei uns erhalten Sie eine regelmäßige Inspektion</strong> Ihres <strong>Subaru alle 15.000 km</strong> nach <strong>Vertragswerkstatt-Standards (ASO).</strong>",
+    "engineNote": "Sowohl für Benzin- als auch für Dieselmotoren.",
+    "cta": "Mehr erfahren"
+  },
+  "Reviews": {
+    "heading": "Google-Bewertungen",
+    "translatedNote": "Aus dem Polnischen übersetzt",
+    "items": {
+      "mikolaj": {
+        "author": "P. Mikołaj",
+        "text": "Die beste Werkstatt, die ich je nutzen durfte. Volle Professionalität, sehr hochwertige Teile und Flüssigkeiten und dabei faire Preise. Dazu ein freundliches, kompetentes Team. Absolut empfehlenswert."
+      },
+      "mateusz": {
+        "author": "P. Mateusz",
+        "text": "Ich empfehle diese Werkstatt jedem, der ein japanisches Auto besitzt. Die Jungs haben alle Fehler gefunden und in kurzer Zeit an meinem Mazda 6 GH behoben. Der einzige Nachteil ist die lange Wartezeit auf einen Termin – aber das liegt daran, dass sie ihr Handwerk wirklich verstehen."
+      },
+      "krzysztof": {
+        "author": "P. Krzysztof",
+        "text": "Ich lasse bei OES bereits meinen 5. Subaru warten. Jedes Mal eine treffsichere Diagnose und fachkundiger Service. Die Jungs stecken wirklich viel Wissen und Herzblut in ihre Arbeit. Empfehlenswert!"
+      }
+    }
+  },
+  "Contact": {
+    "heading": "Kontakt",
+    "subtitle": "Nutzen Sie gerne unsere Leistungen. Kontaktieren Sie uns!",
+    "hoursLabel": "Öffnungszeiten:",
+    "hoursValue": "Mo–Fr 7:00 bis 16:00 Uhr",
+    "cta": "Kontaktieren Sie uns",
+    "mapTitle": "Anfahrtskarte - {address}"
+  },
+  "Footer": {
+    "hoursLabel": "Öffnungszeiten:",
+    "hoursValue": "Mo–Fr 7:00 bis 16:00 Uhr",
+    "privacyPolicy": "Datenschutz"
+  }
+}

@@ -63,6 +63,7 @@ export async function generateMetadata({
       languages: {
         pl: '/',
         en: '/en',
+        de: '/de',
         'x-default': '/',
       },
     },
