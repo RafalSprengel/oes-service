@@ -13,22 +13,23 @@ import {
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { IconPhone } from '@tabler/icons-react';
+import { useLocale, useTranslations } from 'next-intl';
 import OesSerwisLogo from '../../components/icons/Oes-serwis-logo.jsx';
 import { COMPANY } from '../../config/company';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import styles from './Header.module.css';
 
 const NAV_ITEMS = [
-  { label: 'Strona główna', href: '#top' },
-  { label: 'Nasze usługi', href: '#uslugi' },
-  { label: 'O nas', href: '#o-nas' },
-  { label: 'Kontakt', href: '#kontakt' },
-];
+  { id: 'home', href: '#top' },
+  { id: 'services', href: '#uslugi' },
+  { id: 'about', href: '#o-nas' },
+  { id: 'contact', href: '#kontakt' },
+] as const;
 
 const SKEW = Math.tan((14 * Math.PI) / 180);
 const RADIUS = 6;
-const BLEED = 8; // zapas po bokach, żeby skos nie był ucięty; taki sam jak w CSS
+const BLEED = 8;
 
-// Kształt tła: pochylony prostokąt z zaokrąglonymi rogami.
 function indicatorPath(left: number, width: number, height: number) {
   const skew = (SKEW * height) / 2;
   const points = [
@@ -50,6 +51,8 @@ function indicatorPath(left: number, width: number, height: number) {
 }
 
 export function Header() {
+  const t = useTranslations('Header');
+  const locale = useLocale();
   const [opened, { toggle, close }] = useDisclosure(false);
 
   const navRef = useRef<HTMLDivElement>(null);
@@ -65,22 +68,19 @@ export function Header() {
 
     const updateIndicator = () => {
       frame = 0;
-      if (nav.offsetWidth === 0) return; // menu ukryte na telefonie
+      if (nav.offsetWidth === 0) return;
 
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
-      // Pozycja scrolla, przy której tło ma stać dokładnie pod danym linkiem.
       const stops = NAV_ITEMS.map((item, i) => {
         const section = document.getElementById(item.href.slice(1));
         const top = section ? section.getBoundingClientRect().top + window.scrollY : 0;
-        // Ostatnie sekcje mogą nie dojechać do góry ekranu, stąd ograniczenie.
         return Math.min(top, maxScroll - (NAV_ITEMS.length - 1 - i));
       });
 
       let from = 0;
       while (from < stops.length - 2 && window.scrollY >= stops[from + 1]) from += 1;
 
-      // 0 = pod linkiem "from", 1 = pod następnym, 0.5 = w połowie drogi
       const distance = stops[from + 1] - stops[from];
       const progress = Math.min(Math.max((window.scrollY - stops[from]) / distance, 0), 1);
 
@@ -101,7 +101,6 @@ export function Header() {
 
     updateIndicator();
 
-    // Przelicza po zmianie rozmiaru okna, strony, menu lub załadowaniu fontu.
     const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(nav);
     observer.observe(document.body);
@@ -114,52 +113,86 @@ export function Header() {
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
     };
-  }, []);
+  }, [locale]);
 
   return (
-    <Box component="header" pos="sticky" top={0} h={76} className={styles.header}>
+    <Box
+      component="header"
+      pos="sticky"
+      top={0}
+      h={76}
+      className={styles.header}
+    >
       <Container size="lg" h="100%">
-        <Group h="100%" justify="space-between" wrap="nowrap">
-          <Anchor href="#top" className={styles.logo} style={{ display: 'inline-flex', alignItems: 'center' }}>
-            <OesSerwisLogo width={180} height={69} />
+        <Group
+          h="100%"
+          justify="space-between"
+          wrap="nowrap"
+        >
+          <Anchor
+            href="#top"
+            className={styles.logo}
+            style={{ display: 'inline-flex', alignItems: 'center' }}
+          >
+            <OesSerwisLogo
+              width={180}
+              height={69}
+            />
           </Anchor>
 
-          <Group component="nav" ref={navRef} gap={0} visibleFrom="md" className={styles.nav}>
+          <Group
+            component="nav"
+            ref={navRef}
+            gap={0}
+            visibleFrom="md"
+            className={styles.nav}
+          >
             {NAV_ITEMS.map((item) => (
               <Anchor
-                key={item.href}
+                key={item.id}
                 ref={(el: HTMLAnchorElement | null) => {
                   linkRefs.current[item.href] = el;
                 }}
                 href={item.href}
                 className={styles.navLink}
               >
-                {item.label}
+                {t(`nav.${item.id}`)}
               </Anchor>
             ))}
 
-            {/* Kopia menu z białymi napisami na granatowym tle, przycięta do kształtu wskaźnika */}
-            <div ref={indicatorRef} aria-hidden="true" className={styles.indicator}>
+            <div
+              ref={indicatorRef}
+              aria-hidden="true"
+              className={styles.indicator}
+            >
               {NAV_ITEMS.map((item) => (
                 <Anchor
-                  key={item.href}
+                  key={item.id}
                   component="span"
                   className={`${styles.navLink} ${styles.navLinkActive}`}
                 >
-                  {item.label}
+                  {t(`nav.${item.id}`)}
                 </Anchor>
               ))}
             </div>
           </Group>
 
           <Group gap="xs" wrap="nowrap">
+            <Box visibleFrom="md">
+              <LanguageSwitcher />
+            </Box>
             <Button
               component="a"
               href={COMPANY.phones[0].href}
               radius="xl"
               size="xs"
               fw={700}
-              leftSection={<IconPhone size={14} stroke={2.4} />}
+              leftSection={
+                <IconPhone
+                  size={14}
+                  stroke={2.4}
+                />
+              }
               variant="gradient"
               gradient={{ from: 'brandBlue.6', to: 'brandBlue.9', deg: 135 }}
               className={styles.phoneButton}
@@ -172,7 +205,7 @@ export function Header() {
               hiddenFrom="md"
               size="sm"
               color="var(--mantine-color-brandBlue-8)"
-              aria-label="Otwórz menu"
+              aria-label={t('openMenu')}
             />
           </Group>
         </Group>
@@ -189,7 +222,7 @@ export function Header() {
         <Stack gap="md" mt="md">
           {NAV_ITEMS.map((item) => (
             <Anchor
-              key={item.href}
+              key={item.id}
               href={item.href}
               onClick={close}
               fz={16}
@@ -197,9 +230,12 @@ export function Header() {
               c="#1c2430"
               underline="never"
             >
-              {item.label}
+              {t(`nav.${item.id}`)}
             </Anchor>
           ))}
+          <Box mt="sm">
+            <LanguageSwitcher fullWidth />
+          </Box>
         </Stack>
       </Drawer>
     </Box>

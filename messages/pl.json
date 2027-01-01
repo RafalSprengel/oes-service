@@ -1,0 +1,156 @@
+{
+  "Metadata": {
+    "title": "OES SERWIS — Serwis Subaru Gdańsk",
+    "description": "Profesjonalny serwis samochodowy z pasją do japońskiej motoryzacji."
+  },
+  "Header": {
+    "nav": {
+      "home": "Strona główna",
+      "services": "Nasze usługi",
+      "about": "O nas",
+      "contact": "Kontakt"
+    },
+    "openMenu": "Otwórz menu",
+    "languageLabel": "Wybierz język"
+  },
+  "Hero": {
+    "imageAlt": "Serwis Subaru Gdańsk",
+    "titleLine1": "SERWIS",
+    "titleLine2": "SUBARU",
+    "titleLine3": "GDAŃSK",
+    "subtitle": "Profesjonalny serwis samochodowy z pasją do japońskiej motoryzacji",
+    "cta": "Skontaktuj się z nami"
+  },
+  "Offer": {
+    "tireTitle": "Wymiana Opon",
+    "tirePrice": "80 zł",
+    "tireNote": "*Cena jest uzależniona od rodzaju i wielkości felg.",
+    "tireServices": {
+      "balancing": "Wyważanie Kół",
+      "optimization": "Optymalizacja Kół",
+      "valves": "Wymiana Wentyli"
+    },
+    "subaruTitle": "Serwis Subaru",
+    "subaruDescription": "Serwis Pogwarancyjny Aut Japońskich: Subaru, Toyota, Mazda, Mitsubishi",
+    "subaruLabel": "SERWIS SUBARU",
+    "phonePrefix": "tel:"
+  },
+  "Services": {
+    "heading": "Nasze usługi",
+    "closeDrawer": "Zamknij",
+    "categories": {
+      "oils": {
+        "title": "Oleje i Filtry",
+        "items": [
+          "Wymiana oleju w silniku",
+          "Wymiana oleju w skrzyni biegów",
+          "Wymiana filtrów (oleju, paliwa, powietrza, kabinowych)",
+          "Wymiana płynu chłodniczego"
+        ]
+      },
+      "brakes": {
+        "title": "Układ Hamulcowy",
+        "items": [
+          "Wymiana klocków hamulcowych",
+          "Wymiana tarcz hamulcowych",
+          "Wymiana bębnów, szczęk i cylinderków",
+          "Wymiana płynu hamulcowego",
+          "Kontrola stanu układu hamulcowego"
+        ]
+      },
+      "exhaust": {
+        "title": "Układ Wydechowy",
+        "items": [
+          "Kontrola stanu układu wydechowego",
+          "Wymiana tłumików",
+          "Wymiana katalizatorów",
+          "Wymiana sond"
+        ]
+      },
+      "tires": {
+        "title": "Wulkanizacja",
+        "items": [
+          "Zdjęcie i założenie koła",
+          "Montaż i demontaż opony",
+          "Wyczyszczenie felgi",
+          "Wymiana wentyla",
+          "Komputerowe wyważanie koła",
+          "Naprawa uszkodzonej opony",
+          "Przełożenie kompletnych kół"
+        ]
+      },
+      "ac": {
+        "title": "Klimatyzacja",
+        "items": [
+          "Naprawa i wymiana przewodów aluminiowych klimatyzacji",
+          "Uszczelnienie złączy klimatyzacji",
+          "Wymiana parowników, kondensatorów, sprężarek i osuszaczy",
+          "Naprawa i wymiana wentylatorów",
+          "Odzyskiwanie i uzupełnianie czynnika chłodzącego",
+          "Wymiana czynnika chłodzącego",
+          "Ozonowanie"
+        ]
+      },
+      "ignition": {
+        "title": "Układ Zapłonowy",
+        "items": [
+          "Kontrola układu ładowania",
+          "Kontrola stanu akumulatora",
+          "Wymiana świec zapłonowych i żarowych",
+          "Wymiana paska alternatora",
+          "Wymiana alternatora",
+          "Wymiana rozrusznika"
+        ]
+      }
+    }
+  },
+  "About": {
+    "heading": "O Nas",
+    "mobileTitleLine1": "SERWIS SUBARU –",
+    "mobileTitleLine2": "USŁUGI SAMOCHODOWE",
+    "mobileTitleLine3": "GDAŃSK",
+    "desktopTitle": "SERWIS SUBARU – USŁUGI SAMOCHODOWE GDAŃSK",
+    "carAlt": "Samochód Subaru",
+    "engineAlt": "Silnik Subaru",
+    "intro": "Firma <strong>OES SERWIS</strong> jest serwisem samochodowym specjalizującym się głównie w naprawach pojazdów marek japońskich oraz koreańskich, auta europejskie jednak nie stanowią dla nas problemu. Oferujemy bardzo dobrą znajomość przede wszystkim marki: <strong>SUBARU</strong> i <strong>MAZDA</strong>.",
+    "inspection": "Regularne przeglądy techniczne są gwarancją prawidłowego funkcjonowania Państwa pojazdów, pozwala nam to zminimalizować wystąpienie nagłej usterki i dbać o bezpieczeństwo naszych klientów. Prowadzimy naprawy mechaniczne w pełnym zakresie usług samochodów osobowych z silnikami benzynowymi i Diesla.",
+    "yearTitle": "Istniejemy od <year>2012</year> roku",
+    "welcome": "Serdecznie zapraszamy do naszego serwisu samochodowego <strong>OES SERWIS</strong>. Naszą dewizą jest świadczenie usług o najwyższej jakości przy użyciu nowoczesnego sprzętu i części zamiennych.",
+    "phoneDescription": "Jeśli chcesz się dowiedzieć ile będzie kosztowała naprawa Twojego samochodu - zadzwoń pod nr telefonu:",
+    "phoneOr": "lub",
+    "engineText": "<strong>U nas zrobisz okresowy przegląd</strong> swojego <strong>Subaru po każdych 15 tys. km</strong> zgodnie <strong>ze standardami ASO.</strong>",
+    "engineNote": "Zarówno z silnikami benzynowymi jak i Diesla.",
+    "cta": "Dowiedz się więcej"
+  },
+  "Reviews": {
+    "heading": "Opinie z Google",
+    "translatedNote": "",
+    "items": {
+      "mikolaj": {
+        "author": "P. Mikołaj",
+        "text": "Najlepszy serwis, z jakiego miałem okazję korzystać. Pełen profesjonalizm, części i płyny bardzo wysokiej klasy, a przy tym normalne ceny. Do tego uprzejma, fachowa ekipa. Zdecydowanie polecam."
+      },
+      "mateusz": {
+        "author": "P. Mateusz",
+        "text": "Polecam serwis osobom, które posiadają auta japońskie. Panowie odnaleźli wszystkie usterki i naprawili je w szybkim czasie w mojej Maździe 6 GH. Jedynym minusem jest długi czas oczekiwania na wolny termin, ale jest to spowodowane tym, że naprawdę Panowie znają się na swojej pracy."
+      },
+      "krzysztof": {
+        "author": "P. Krzysztof",
+        "text": "Serwisuję w OES już swoje 5. Subaru. Za każdym razem trafna diagnoza i fachowa obsługa. Chłopaki naprawdę sporo wiedzy i serca wkładają w to, co robią. Polecam!"
+      }
+    }
+  },
+  "Contact": {
+    "heading": "Kontakt",
+    "subtitle": "Zapraszamy do skorzystania z naszych usług. Skontaktuj się z nami!",
+    "hoursLabel": "Godziny otwarcia:",
+    "hoursValue": "Pn-Pt od 7:00 do 16:00",
+    "cta": "Skontaktuj się z nami",
+    "mapTitle": "Mapa dojazdu - {address}"
+  },
+  "Footer": {
+    "hoursLabel": "Godziny Otwarcia:",
+    "hoursValue": "Pn-Pt od 7:00 do 16:00",
+    "privacyPolicy": "Polityka Prywatności"
+  }
+}

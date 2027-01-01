@@ -1,0 +1,156 @@
+{
+  "Metadata": {
+    "title": "OES SERWIS — Subaru Service Gdańsk",
+    "description": "Professional car service workshop with a passion for Japanese automotive engineering."
+  },
+  "Header": {
+    "nav": {
+      "home": "Home",
+      "services": "Services",
+      "about": "About us",
+      "contact": "Contact"
+    },
+    "openMenu": "Open menu",
+    "languageLabel": "Select language"
+  },
+  "Hero": {
+    "imageAlt": "Subaru Service Gdańsk",
+    "titleLine1": "SUBARU",
+    "titleLine2": "SERVICE",
+    "titleLine3": "GDAŃSK",
+    "subtitle": "Professional car service workshop with a passion for Japanese automotive engineering",
+    "cta": "Contact us"
+  },
+  "Offer": {
+    "tireTitle": "Tire Change",
+    "tirePrice": "80 PLN",
+    "tireNote": "*Price depends on the type and size of the rims.",
+    "tireServices": {
+      "balancing": "Wheel Balancing",
+      "optimization": "Wheel Optimization",
+      "valves": "Valve Replacement"
+    },
+    "subaruTitle": "Subaru Service",
+    "subaruDescription": "Post-warranty service for Japanese cars: Subaru, Toyota, Mazda, Mitsubishi",
+    "subaruLabel": "SUBARU SERVICE",
+    "phonePrefix": "tel:"
+  },
+  "Services": {
+    "heading": "Our services",
+    "closeDrawer": "Close",
+    "categories": {
+      "oils": {
+        "title": "Oils & Filters",
+        "items": [
+          "Engine oil change",
+          "Transmission oil change",
+          "Filter replacement (oil, fuel, air, cabin)",
+          "Coolant replacement"
+        ]
+      },
+      "brakes": {
+        "title": "Brake System",
+        "items": [
+          "Brake pad replacement",
+          "Brake disc replacement",
+          "Drum, shoe, and wheel cylinder replacement",
+          "Brake fluid replacement",
+          "Brake system inspection"
+        ]
+      },
+      "exhaust": {
+        "title": "Exhaust System",
+        "items": [
+          "Exhaust system inspection",
+          "Muffler replacement",
+          "Catalytic converter replacement",
+          "Oxygen sensor replacement"
+        ]
+      },
+      "tires": {
+        "title": "Tire Service",
+        "items": [
+          "Wheel removal and installation",
+          "Tire mounting and dismounting",
+          "Rim cleaning",
+          "Valve replacement",
+          "Computerized wheel balancing",
+          "Damaged tire repair",
+          "Complete wheel set swap"
+        ]
+      },
+      "ac": {
+        "title": "Air Conditioning",
+        "items": [
+          "Repair and replacement of aluminum A/C lines",
+          "A/C connection sealing",
+          "Replacement of evaporators, condensers, compressors, and dryers",
+          "Fan repair and replacement",
+          "Refrigerant recovery and refill",
+          "Refrigerant replacement",
+          "Ozone sanitization"
+        ]
+      },
+      "ignition": {
+        "title": "Ignition System",
+        "items": [
+          "Charging system inspection",
+          "Battery condition check",
+          "Spark plug and glow plug replacement",
+          "Alternator belt replacement",
+          "Alternator replacement",
+          "Starter motor replacement"
+        ]
+      }
+    }
+  },
+  "About": {
+    "heading": "About Us",
+    "mobileTitleLine1": "SUBARU SERVICE –",
+    "mobileTitleLine2": "AUTOMOTIVE REPAIR",
+    "mobileTitleLine3": "GDAŃSK",
+    "desktopTitle": "SUBARU SERVICE – AUTOMOTIVE REPAIR GDAŃSK",
+    "carAlt": "Subaru car",
+    "engineAlt": "Subaru engine",
+    "intro": "<strong>OES SERWIS</strong> is an automotive workshop specializing primarily in repairing Japanese and Korean vehicles, though European cars are no problem for us either. We offer deep expertise above all in <strong>SUBARU</strong> and <strong>MAZDA</strong>.",
+    "inspection": "Regular technical inspections guarantee the reliable operation of your vehicle, helping us minimize the risk of sudden breakdowns and look after our customers' safety. We perform a full range of mechanical repairs for passenger cars with petrol and diesel engines.",
+    "yearTitle": "Operating since <year>2012</year>",
+    "welcome": "We warmly invite you to visit our <strong>OES SERWIS</strong> workshop. Our motto is to deliver the highest quality service using modern equipment and spare parts.",
+    "phoneDescription": "If you would like to find out how much your car repair will cost, please call us at:",
+    "phoneOr": "or",
+    "engineText": "<strong>Get a scheduled service</strong> for your <strong>Subaru every 15,000 km</strong> in line with <strong>authorized dealer (ASO) standards.</strong>",
+    "engineNote": "For both petrol and diesel engines.",
+    "cta": "Learn more"
+  },
+  "Reviews": {
+    "heading": "Google Reviews",
+    "translatedNote": "Translated from Polish",
+    "items": {
+      "mikolaj": {
+        "author": "P. Mikołaj",
+        "text": "The best workshop I have ever had the chance to use. Complete professionalism, top-quality parts and fluids, and fair prices. On top of that, a polite and skilled team. Highly recommended."
+      },
+      "mateusz": {
+        "author": "P. Mateusz",
+        "text": "I recommend this workshop to anyone driving a Japanese car. The guys found all the faults and fixed them quickly on my Mazda 6 GH. The only downside is the long wait for an appointment, which is simply because they really know what they are doing."
+      },
+      "krzysztof": {
+        "author": "P. Krzysztof",
+        "text": "I am already servicing my 5th Subaru at OES. Every single time: accurate diagnosis and expert service. The guys really put a lot of knowledge and heart into what they do. Recommended!"
+      }
+    }
+  },
+  "Contact": {
+    "heading": "Contact",
+    "subtitle": "Feel free to take advantage of our services. Get in touch with us!",
+    "hoursLabel": "Opening hours:",
+    "hoursValue": "Mon-Fri 7:00 AM to 4:00 PM",
+    "cta": "Contact us",
+    "mapTitle": "Directions map - {address}"
+  },
+  "Footer": {
+    "hoursLabel": "Opening Hours:",
+    "hoursValue": "Mon-Fri 7:00 AM to 4:00 PM",
+    "privacyPolicy": "Privacy Policy"
+  }
+}
